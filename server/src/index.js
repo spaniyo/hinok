@@ -44,6 +44,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
 const app = express();
+app.set('trust proxy', 1);
 
 // Security Headers via Helmet
 app.use(helmet({
@@ -201,6 +202,19 @@ app.use('/api/settings', auth, settingsRoutes);
 app.use('/api/permissions', auth, permissionRoutes);
 app.use('/api/io', auth, ioRoutes);
 
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API endpoint not found' });
+});
+
+// Serve built Vite React frontend in production / single-server deployment
+const clientDistPath = path.resolve(__dirname, '../../client/dist');
+if (fs.existsSync(path.join(clientDistPath, 'index.html'))) {
+  app.use(express.static(clientDistPath));
+  app.get('*', (_req, res) => {
+    res.sendFile(path.join(clientDistPath, 'index.html'));
+  });
+}
+
 app.use((err, _req, res, _next) => {
   console.error(err);
   const response = errorResponse(err);
@@ -222,17 +236,22 @@ import { migrateHomeworkSubmissions } from './migrations/homework_submissions.js
 import { runPermissionsMigration } from './migrations/permissions.js';
 
 async function initDatabase() {
-  const conn = await mysql.createConnection({
-    host: dbConfig.host,
-    port: dbConfig.port,
-    user: dbConfig.user,
-    password: dbConfig.password,
-    multipleStatements: true,
-  });
-  await conn.query(
-    `CREATE DATABASE IF NOT EXISTS \`${dbConfig.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-  );
-  await conn.end();
+  try {
+    const conn = await mysql.createConnection({
+      host: dbConfig.host,
+      port: dbConfig.port,
+      user: dbConfig.user,
+      password: dbConfig.password,
+      multipleStatements: true,
+    });
+    await conn.query(
+      `CREATE DATABASE IF NOT EXISTS \`${dbConfig.database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+    );
+    await conn.end();
+  } catch (err) {
+    // Shared hosting (e.g. Hostinger) pre-creates the database and denies global CREATE DATABASE
+    console.warn(`[DB Init] Skipping CREATE DATABASE (${err.code || err.message}); connecting directly to "${dbConfig.database}"`);
+  }
 
   const tables = await query("SHOW TABLES LIKE 'school_settings'");
   if (!tables.length) {

@@ -337,7 +337,7 @@ export default function Settings() {
               <span>User Manual</span>
             </a>
             <a
-              href="http://localhost:4000/api/docs"
+              href="/api/docs"
               target="_blank"
               rel="noopener noreferrer"
               className="btn small ghost"

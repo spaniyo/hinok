@@ -65,7 +65,7 @@ const allNavItems = [
   { label: 'Super Admin: System Health & Audit', to: '/super-admin/audit', icon: ShieldCheck, category: 'Platform', roles: ['admin'] },
   { label: 'Super Admin: Broadcast Alerts', to: '/super-admin/broadcasts', icon: Bell, category: 'Platform', roles: ['admin'] },
   { label: 'Super Admin: Platform Settings', to: '/super-admin/settings', icon: Settings, category: 'Platform', roles: ['admin'] },
-  { label: 'Swagger API Explorer (Interactive Docs)', to: 'http://localhost:4000/api/docs', isExternal: true, icon: Sparkles, category: 'Developer', roles: ['admin', 'teacher', 'accountant'] },
+  { label: 'Swagger API Explorer (Interactive Docs)', to: '/api/docs', isExternal: true, icon: Sparkles, category: 'Developer', roles: ['admin', 'teacher', 'accountant'] },
 ];
 
 export default function CommandPalette({ isOpen, onClose }) {
