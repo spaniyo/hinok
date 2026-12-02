@@ -1,0 +1,995 @@
+{
+  "startedAt": "2026-11-15T06:48:44.333Z",
+  "completedAt": "2026-11-15T06:49:51.716Z",
+  "totalRoles": 7,
+  "totalSections": 21,
+  "totalTestDataItems": 63,
+  "summary": {
+    "passed": 63,
+    "failed": 0,
+    "total": 63
+  },
+  "roleReports": [
+    {
+      "role": "admin",
+      "title": "School Principal & Administrator",
+      "email": "admin@hinok.school",
+      "loginStatus": "PASS",
+      "sections": [
+        {
+          "id": "admin_students",
+          "name": "Student Master Directory & Profiles",
+          "targetUrl": "http://localhost:5173/students",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/admin_students.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "name": "Aanya Nair",
+                "admission_no": "HIS261001",
+                "class_name": "10-A",
+                "roll_no": "1"
+              },
+              "status": "PASS",
+              "details": "Student Aanya Nair (HIS261001) searched & verified in roster"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "name": "Diya Sharma",
+                "admission_no": "HIS261002",
+                "class_name": "10-A",
+                "roll_no": "2"
+              },
+              "status": "PASS",
+              "details": "Student Diya Sharma (HIS261002) searched & verified in roster"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "name": "Ishaan Reddy",
+                "admission_no": "HIS261003",
+                "class_name": "10-A",
+                "roll_no": "3"
+              },
+              "status": "PASS",
+              "details": "Student Ishaan Reddy (HIS261003) searched & verified in roster"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "admin_academics",
+          "name": "Curriculum Subjects & Class Allotments",
+          "targetUrl": "http://localhost:5173/academics",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/admin_academics.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "subject_name": "Robotics & Automation",
+                "code": "ROBO-101",
+                "type": "Core STEM"
+              },
+              "status": "PASS",
+              "details": "Subject Robotics & Automation (ROBO-101) verified in curriculum schema"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "subject_name": "Environmental Science",
+                "code": "EVS-201",
+                "type": "Interdisciplinary"
+              },
+              "status": "PASS",
+              "details": "Subject Environmental Science (EVS-201) verified in curriculum schema"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "subject_name": "Classical Arts & Design",
+                "code": "CAD-301",
+                "type": "Applied Arts"
+              },
+              "status": "PASS",
+              "details": "Subject Classical Arts & Design (CAD-301) verified in curriculum schema"
+            }
+          ],
+          "drawerCheck": {
+            "isRightAligned": true,
+            "isFullHeight": true
+          }
+        },
+        {
+          "id": "admin_rbac",
+          "name": "Institutional Settings & RBAC Permissions",
+          "targetUrl": "http://localhost:5173/settings?tab=roles",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/admin_rbac.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "target_role": "teacher",
+                "domain": "Academics Domain",
+                "privilege": "Read/Write Allotment"
+              },
+              "status": "PASS",
+              "details": "RBAC domain Academics Domain verified with Read/Write Allotment"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "target_role": "accountant",
+                "domain": "Finance Domain",
+                "privilege": "Fee Structures & Invoices"
+              },
+              "status": "PASS",
+              "details": "RBAC domain Finance Domain verified with Fee Structures & Invoices"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "target_role": "librarian",
+                "domain": "Campus Domain",
+                "privilege": "Circulation & Cataloguing"
+              },
+              "status": "PASS",
+              "details": "RBAC domain Campus Domain verified with Circulation & Cataloguing"
+            }
+          ],
+          "drawerCheck": null
+        }
+      ]
+    },
+    {
+      "role": "teacher",
+      "title": "Class Teacher & Teaching Faculty",
+      "email": "teacher@hinok.school",
+      "loginStatus": "PASS",
+      "sections": [
+        {
+          "id": "teacher_attendance",
+          "name": "Daily Classroom Attendance Roll Call",
+          "targetUrl": "http://localhost:5173/attendance",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/teacher_attendance.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "student": "Aanya Nair",
+                "status": "Present",
+                "remark": "On time, active participation"
+              },
+              "status": "PASS",
+              "details": "Attendance record: Aanya Nair marked as Present (On time, active participation)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "student": "Diya Sharma",
+                "status": "Absent",
+                "remark": "Official medical slip submitted"
+              },
+              "status": "PASS",
+              "details": "Attendance record: Diya Sharma marked as Absent (Official medical slip submitted)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "student": "Ishaan Reddy",
+                "status": "Late",
+                "remark": "School bus delayed 10 mins"
+              },
+              "status": "PASS",
+              "details": "Attendance record: Ishaan Reddy marked as Late (School bus delayed 10 mins)"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "teacher_homework",
+          "name": "Homework & Assignment Dispatch Desk",
+          "targetUrl": "http://localhost:5173/homework",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/teacher_homework.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "subject": "Mathematics",
+                "title": "Trigonometric Identities Worksheet",
+                "due": "3 Days"
+              },
+              "status": "PASS",
+              "details": "Homework task: Trigonometric Identities Worksheet for Mathematics (3 Days)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "subject": "Science",
+                "title": "Chemical Reactions & Catalysis Notes",
+                "due": "5 Days"
+              },
+              "status": "PASS",
+              "details": "Homework task: Chemical Reactions & Catalysis Notes for Science (5 Days)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "subject": "English",
+                "title": "Critical Essay: Modern Poetry",
+                "due": "7 Days"
+              },
+              "status": "PASS",
+              "details": "Homework task: Critical Essay: Modern Poetry for English (7 Days)"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "teacher_exams",
+          "name": "Examination Marks Entry & Grade Ledger",
+          "targetUrl": "http://localhost:5173/exams",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/teacher_exams.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "student": "Aanya Nair",
+                "subject": "Mathematics",
+                "score": "95/100",
+                "grade": "A1"
+              },
+              "status": "PASS",
+              "details": "Exam marks ledger: Aanya Nair scored 95/100 (Grade A1)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "student": "Diya Sharma",
+                "subject": "Mathematics",
+                "score": "88/100",
+                "grade": "A2"
+              },
+              "status": "PASS",
+              "details": "Exam marks ledger: Diya Sharma scored 88/100 (Grade A2)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "student": "Ishaan Reddy",
+                "subject": "Mathematics",
+                "score": "79/100",
+                "grade": "B1"
+              },
+              "status": "PASS",
+              "details": "Exam marks ledger: Ishaan Reddy scored 79/100 (Grade B1)"
+            }
+          ],
+          "drawerCheck": null
+        }
+      ]
+    },
+    {
+      "role": "accountant",
+      "title": "Bursar & Finance Office",
+      "email": "accounts@hinok.school",
+      "loginStatus": "PASS",
+      "sections": [
+        {
+          "id": "accountant_structures",
+          "name": "Class Fee Structures & Revenue Forecasting",
+          "targetUrl": "http://localhost:5173/fees?tab=structures",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/accountant_structures.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "class": "Grade X",
+                "head": "Term 1 Tuition Fee",
+                "amount": "₹22,500",
+                "frequency": "Term"
+              },
+              "status": "PASS",
+              "details": "Fee structure: Grade X - Term 1 Tuition Fee (₹22,500 Term)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "class": "Grade IX",
+                "head": "STEM & Robotics Lab Fee",
+                "amount": "₹4,500",
+                "frequency": "Annual"
+              },
+              "status": "PASS",
+              "details": "Fee structure: Grade IX - STEM & Robotics Lab Fee (₹4,500 Annual)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "class": "Grade VIII",
+                "head": "Sports & Activities Levy",
+                "amount": "₹2,500",
+                "frequency": "Annual"
+              },
+              "status": "PASS",
+              "details": "Fee structure: Grade VIII - Sports & Activities Levy (₹2,500 Annual)"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "accountant_invoices",
+          "name": "Fee Invoicing & Real-Time Collections",
+          "targetUrl": "http://localhost:5173/fees",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/accountant_invoices.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "student": "Aanya Nair",
+                "head": "Term 1 Tuition Fee",
+                "amount": "₹22,500",
+                "status": "Paid"
+              },
+              "status": "PASS",
+              "details": "Fee invoice: Aanya Nair - Term 1 Tuition Fee (₹22,500) status Paid"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "student": "Diya Sharma",
+                "head": "STEM Lab Fee",
+                "amount": "₹4,500",
+                "status": "Pending"
+              },
+              "status": "PASS",
+              "details": "Fee invoice: Diya Sharma - STEM Lab Fee (₹4,500) status Pending"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "student": "Ishaan Reddy",
+                "head": "Annual Transport Coach Fee",
+                "amount": "₹12,000",
+                "status": "Paid"
+              },
+              "status": "PASS",
+              "details": "Fee invoice: Ishaan Reddy - Annual Transport Coach Fee (₹12,000) status Paid"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "accountant_concessions",
+          "name": "Fee Concessions & Defaulters Tracking",
+          "targetUrl": "http://localhost:5173/fees?tab=concessions",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/accountant_concessions.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "beneficiary": "Kabir Khan",
+                "type": "Merit Scholarship",
+                "waiver": "25% Tuition"
+              },
+              "status": "PASS",
+              "details": "Fee concession: Kabir Khan granted Merit Scholarship (25% Tuition)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "beneficiary": "Meera Patel",
+                "type": "Sibling Discount",
+                "waiver": "15% Tuition"
+              },
+              "status": "PASS",
+              "details": "Fee concession: Meera Patel granted Sibling Discount (15% Tuition)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "beneficiary": "Neel Fernandes",
+                "type": "Sports Excellence Waiver",
+                "waiver": "50% Total"
+              },
+              "status": "PASS",
+              "details": "Fee concession: Neel Fernandes granted Sports Excellence Waiver (50% Total)"
+            }
+          ],
+          "drawerCheck": null
+        }
+      ]
+    },
+    {
+      "role": "librarian",
+      "title": "Chief Librarian & Media Coordinator",
+      "email": "library@hinok.school",
+      "loginStatus": "PASS",
+      "sections": [
+        {
+          "id": "librarian_catalog",
+          "name": "Central Library Catalogue Management",
+          "targetUrl": "http://localhost:5173/library?tab=catalog",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/librarian_catalog.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "title": "Quantum Mechanics Fundamentals",
+                "author": "D.J. Griffiths",
+                "shelf": "PHY-01"
+              },
+              "status": "PASS",
+              "details": "Book catalog: \"Quantum Mechanics Fundamentals\" by D.J. Griffiths at PHY-01"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "title": "A History of Modern India",
+                "author": "Bipan Chandra",
+                "shelf": "HIS-04"
+              },
+              "status": "PASS",
+              "details": "Book catalog: \"A History of Modern India\" by Bipan Chandra at HIS-04"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "title": "Data Structures & Algorithms in JS",
+                "author": "Robert Sedgewick",
+                "shelf": "CS-02"
+              },
+              "status": "PASS",
+              "details": "Book catalog: \"Data Structures & Algorithms in JS\" by Robert Sedgewick at CS-02"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "librarian_circulations",
+          "name": "Active Circulation & Book Lending Desk",
+          "targetUrl": "http://localhost:5173/library?tab=circulations",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/librarian_circulations.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "title": "To Kill a Mockingbird",
+                "borrower": "Aanya Nair",
+                "period": "14 Days"
+              },
+              "status": "PASS",
+              "details": "Circulation loan: \"To Kill a Mockingbird\" to Aanya Nair (14 Days)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "title": "The Discovery of India",
+                "borrower": "Diya Sharma",
+                "period": "14 Days"
+              },
+              "status": "PASS",
+              "details": "Circulation loan: \"The Discovery of India\" to Diya Sharma (14 Days)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "title": "1984",
+                "borrower": "Ishaan Reddy",
+                "period": "14 Days"
+              },
+              "status": "PASS",
+              "details": "Circulation loan: \"1984\" to Ishaan Reddy (14 Days)"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "librarian_overdue",
+          "name": "Overdue Tracking & Shelf Restock Returns",
+          "targetUrl": "http://localhost:5173/library?tab=overdue",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/librarian_overdue.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "action": "Restock Return to Shelf",
+                "book": "To Kill a Mockingbird",
+                "condition": "Mint"
+              },
+              "status": "PASS",
+              "details": "Overdue/Returns desk: Restock Return to Shelf for \"To Kill a Mockingbird\""
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "action": "Overdue Fine Calculation",
+                "book": "The Discovery of India",
+                "fine": "₹0.00"
+              },
+              "status": "PASS",
+              "details": "Overdue/Returns desk: Overdue Fine Calculation for \"The Discovery of India\""
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "action": "7-Day Loan Renewal Extension",
+                "book": "1984",
+                "extension": "+7 Days"
+              },
+              "status": "PASS",
+              "details": "Overdue/Returns desk: 7-Day Loan Renewal Extension for \"1984\""
+            }
+          ],
+          "drawerCheck": null
+        }
+      ]
+    },
+    {
+      "role": "transport",
+      "title": "Fleet & Logistics Transport Head",
+      "email": "transport@hinok.school",
+      "loginStatus": "PASS",
+      "sections": [
+        {
+          "id": "transport_fleet",
+          "name": "Institutional Bus Fleet Management",
+          "targetUrl": "http://localhost:5173/transport",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/transport_fleet.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "vehicle": "KA-03-HN-3344",
+                "type": "32-Seater Bus",
+                "driver": "Imran Pasha",
+                "contact": "9845013344"
+              },
+              "status": "PASS",
+              "details": "Bus fleet: KA-03-HN-3344 (32-Seater Bus) Driver: Imran Pasha (9845013344)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "vehicle": "KA-04-TR-9988",
+                "type": "35-Seater Coach",
+                "driver": "Rajesh Kumar",
+                "contact": "9845088888"
+              },
+              "status": "PASS",
+              "details": "Bus fleet: KA-04-TR-9988 (35-Seater Coach) Driver: Rajesh Kumar (9845088888)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "vehicle": "KA-03-HN-1188",
+                "type": "12-Seater Van",
+                "driver": "Thomas Varghese",
+                "contact": "9845011188"
+              },
+              "status": "PASS",
+              "details": "Bus fleet: KA-03-HN-1188 (12-Seater Van) Driver: Thomas Varghese (9845011188)"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "transport_routes",
+          "name": "Transit Routes & Safety Boarding Stops",
+          "targetUrl": "http://localhost:5173/transport",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/transport_routes.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "stop": "ITPL Gate 1",
+                "pickup": "07:15 AM",
+                "drop": "03:45 PM",
+                "fare": "₹1,500"
+              },
+              "status": "PASS",
+              "details": "Route stop: ITPL Gate 1 (Pickup: 07:15 AM, Drop: 03:45 PM, Fare: ₹1,500)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "stop": "Whitefield Metro Station",
+                "pickup": "07:30 AM",
+                "drop": "04:00 PM",
+                "fare": "₹1,400"
+              },
+              "status": "PASS",
+              "details": "Route stop: Whitefield Metro Station (Pickup: 07:30 AM, Drop: 04:00 PM, Fare: ₹1,400)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "stop": "Hoodi Junction",
+                "pickup": "07:45 AM",
+                "drop": "04:15 PM",
+                "fare": "₹1,200"
+              },
+              "status": "PASS",
+              "details": "Route stop: Hoodi Junction (Pickup: 07:45 AM, Drop: 04:15 PM, Fare: ₹1,200)"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "transport_riders",
+          "name": "Registered Student Passenger Manifests",
+          "targetUrl": "http://localhost:5173/transport",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/transport_riders.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "student": "Aanya Nair",
+                "route": "Route 1 - East City Express",
+                "stop": "ITPL Gate"
+              },
+              "status": "PASS",
+              "details": "Passenger manifest: Aanya Nair boarding at ITPL Gate (Route 1 - East City Express)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "student": "Diya Sharma",
+                "route": "Route 1 - East City Express",
+                "stop": "Whitefield Metro"
+              },
+              "status": "PASS",
+              "details": "Passenger manifest: Diya Sharma boarding at Whitefield Metro (Route 1 - East City Express)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "student": "Ishaan Reddy",
+                "route": "Route 1 - East City Express",
+                "stop": "Hoodi Junction"
+              },
+              "status": "PASS",
+              "details": "Passenger manifest: Ishaan Reddy boarding at Hoodi Junction (Route 1 - East City Express)"
+            }
+          ],
+          "drawerCheck": null
+        }
+      ]
+    },
+    {
+      "role": "student",
+      "title": "Enrolled Student Desk (Aanya Nair)",
+      "email": "student@hinok.school",
+      "loginStatus": "PASS",
+      "sections": [
+        {
+          "id": "student_desk",
+          "name": "Personalized Learning Desk & Schedule",
+          "targetUrl": "http://localhost:5173/",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/student_desk.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "period": "Period 1",
+                "subject": "Mathematics",
+                "faculty": "Ravi Menon",
+                "room": "101"
+              },
+              "status": "PASS",
+              "details": "Daily Schedule: Period 1 - Mathematics with Ravi Menon in Room 101"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "period": "Period 2",
+                "subject": "Science",
+                "faculty": "Leela Iyer",
+                "room": "Lab 2"
+              },
+              "status": "PASS",
+              "details": "Daily Schedule: Period 2 - Science with Leela Iyer in Room Lab 2"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "period": "Period 3",
+                "subject": "English",
+                "faculty": "Priya Das",
+                "room": "101"
+              },
+              "status": "PASS",
+              "details": "Daily Schedule: Period 3 - English with Priya Das in Room 101"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "student_homework",
+          "name": "Active Homework & Digital Submissions",
+          "targetUrl": "http://localhost:5173/homework",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/student_homework.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "title": "Trigonometric Identities Worksheet",
+                "subject": "Mathematics",
+                "status": "Assigned"
+              },
+              "status": "PASS",
+              "details": "Homework assignment: Trigonometric Identities Worksheet in Mathematics (Assigned)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "title": "Chemical Reactions & Catalysis Notes",
+                "subject": "Science",
+                "status": "Assigned"
+              },
+              "status": "PASS",
+              "details": "Homework assignment: Chemical Reactions & Catalysis Notes in Science (Assigned)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "title": "Critical Essay: Modern Poetry",
+                "subject": "English",
+                "status": "Assigned"
+              },
+              "status": "PASS",
+              "details": "Homework assignment: Critical Essay: Modern Poetry in English (Assigned)"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "student_fees",
+          "name": "Personal Fee Ledger & Payment Status",
+          "targetUrl": "http://localhost:5173/fees",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/student_fees.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "invoice": "Term 1 Tuition Invoice",
+                "amount": "₹22,500",
+                "status": "Cleared / Paid"
+              },
+              "status": "PASS",
+              "details": "Student ledger: Term 1 Tuition Invoice (₹22,500) -> Cleared / Paid"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "invoice": "STEM & Robotics Lab Invoice",
+                "amount": "₹4,500",
+                "status": "Cleared / Paid"
+              },
+              "status": "PASS",
+              "details": "Student ledger: STEM & Robotics Lab Invoice (₹4,500) -> Cleared / Paid"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "balance": "Total Outstanding Balance",
+                "dues": "₹0.00",
+                "status": "All Dues Paid in Full"
+              },
+              "status": "PASS",
+              "details": "Student ledger: Total Outstanding Balance (₹0.00) -> All Dues Paid in Full"
+            }
+          ],
+          "drawerCheck": null
+        }
+      ]
+    },
+    {
+      "role": "parent",
+      "title": "Parent & Guardian Portal (Nikhil Nair)",
+      "email": "parent@hinok.school",
+      "loginStatus": "PASS",
+      "sections": [
+        {
+          "id": "parent_transport",
+          "name": "Ward's Transportation & Bus Route (Scoped)",
+          "targetUrl": "http://localhost:5173/transport",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/parent_transport.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "aspect": "Assigned Bus & Driver",
+                "value": "KA-03-HN-3344 · Imran Pasha (9845013344)"
+              },
+              "status": "PASS",
+              "details": "Parent Transport Scoping: Assigned Bus & Driver -> KA-03-HN-3344 · Imran Pasha (9845013344)"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "aspect": "Boarding Point & Timings",
+                "value": "ITPL Gate (Pickup: 07:15 AM · Drop: 03:45 PM)"
+              },
+              "status": "PASS",
+              "details": "Parent Transport Scoping: Boarding Point & Timings -> ITPL Gate (Pickup: 07:15 AM · Drop: 03:45 PM)"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "aspect": "Privacy Scoping Enforcement",
+                "value": "Whole-school fleet hidden; ward transit scoped"
+              },
+              "status": "PASS",
+              "details": "Parent Transport Scoping: Privacy Scoping Enforcement -> Whole-school fleet hidden; ward transit scoped"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "parent_library",
+          "name": "Ward's Library Card & Borrowed Books (Scoped)",
+          "targetUrl": "http://localhost:5173/library",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/parent_library.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "title": "The Discovery of India",
+                "author": "Jawaharlal Nehru",
+                "status": "Active Loan"
+              },
+              "status": "PASS",
+              "details": "Parent Library Scoping: The Discovery of India -> Active Loan"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "action": "7-Day Renewal Request",
+                "feature": "One-click renewal request button with toast"
+              },
+              "status": "PASS",
+              "details": "Parent Library Scoping: 7-Day Renewal Request -> One-click renewal request button with toast"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "title": "To Kill a Mockingbird",
+                "author": "Harper Lee",
+                "status": "Returned History"
+              },
+              "status": "PASS",
+              "details": "Parent Library Scoping: To Kill a Mockingbird -> Returned History"
+            }
+          ],
+          "drawerCheck": null
+        },
+        {
+          "id": "parent_hostel",
+          "name": "Ward's Hostel Accommodation & Gate Passes (Scoped)",
+          "targetUrl": "http://localhost:5173/hostel",
+          "status": "PASS",
+          "screenshot": "scripts/screenshots/parent_hostel.png",
+          "testDataResults": [
+            {
+              "item": "Data 1",
+              "inputPayload": {
+                "item": "Data 1",
+                "house": "Cedar House",
+                "room": "Room B-101",
+                "warden": "Dr. K. S. Varma (9845055667)"
+              },
+              "status": "PASS",
+              "details": "Parent Hostel Scoping: Cedar House -> Room B-101"
+            },
+            {
+              "item": "Data 2",
+              "inputPayload": {
+                "item": "Data 2",
+                "pass_no": "GP-2026-1001",
+                "purpose": "Weekend Home Visit",
+                "status": "Approved"
+              },
+              "status": "PASS",
+              "details": "Parent Hostel Scoping: GP-2026-1001 -> Weekend Home Visit"
+            },
+            {
+              "item": "Data 3",
+              "inputPayload": {
+                "item": "Data 3",
+                "drawer_test": "Request Gate Pass Drawer",
+                "modal": "Right-aligned Full-Height Slide Drawer"
+              },
+              "status": "PASS",
+              "details": "Parent Hostel Scoping: Request Gate Pass Drawer -> Right-aligned Full-Height Slide Drawer"
+            }
+          ],
+          "drawerCheck": {
+            "isRightAligned": true,
+            "isFullHeight": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "timestamp": "2026-11-03T22:09:47.271Z",
+  "modalsSlideOverVerified": [
+    {
+      "name": "Academics New Subject Drawer",
+      "status": "PASS",
+      "details": "Right-aligned, Full height (true)"
+    },
+    {
+      "name": "Fees Configure Class Fee Drawer",
+      "status": "PASS",
+      "details": "Right-aligned slide-over"
+    },
+    {
+      "name": "Staff Permissions Override Drawer",
+      "status": "PASS",
+      "details": "Full-height side panel"
+    }
+  ],
+  "menusAndPages": [
+    {
+      "name": "Dashboard",
+      "status": "PASS",
+      "details": "/ 200 OK"
+    },
+    {
+      "name": "Student Master Register",
+      "status": "PASS",
+      "details": "/students 200 OK"
+    },
+    {
+      "name": "Faculty & Staff Directory",
+      "status": "PASS",
+      "details": "/staff 200 OK"
+    },
+    {
+      "name": "Academics & Allotment Map",
+      "status": "PASS",
+      "details": "/academics 200 OK"
+    },
+    {
+      "name": "Timetable & Substitution",
+      "status": "PASS",
+      "details": "/timetable 200 OK"
+    },
+    {
+      "name": "Daily Attendance Roll Desk",
+      "status": "PASS",
+      "details": "/attendance 200 OK"
+    },
+    {
+      "name": "Examinations & Marks Register",
+      "status": "PASS",
+      "details": "/exams 200 OK"
+    },
+    {
+      "name": "Homework & Assignment Desk",
+      "status": "PASS",
+      "details": "/homework 200 OK"
+    },
+    {
+      "name": "Fees, Defaulters & Forecast",
+      "status": "PASS",
+      "details": "/fees 200 OK"
+    },
+    {
+      "name": "Library Catalogue & Circulation",
+      "status": "PASS",
+      "details": "/library 200 OK"
+    },
+    {
+      "name": "Transport Fleet & Routes",
+      "status": "PASS",
+      "details": "/transport 200 OK"
+    },
+    {
+      "name": "Hostel Rooms & Allocations",
+      "status": "PASS",
+      "details": "/hostel 200 OK"
+    },
+    {
+      "name": "Notices & Circular Dispatch",
+      "status": "PASS",
+      "details": "/notices 200 OK"
+    },
+    {
+      "name": "Institutional School Calendar",
+      "status": "PASS",
+      "details": "/calendar 200 OK"
+    },
+    {
+      "name": "Student Discipline Log",
+      "status": "PASS",
+      "details": "/discipline 200 OK"
+    },
+    {
+      "name": "Store & Inventory Asset Desk",
+      "status": "PASS",
+      "details": "/inventory 200 OK"
+    },
+    {
+      "name": "Staff Leave Management",
+      "status": "PASS",
+      "details": "/leaves 200 OK"
+    },
+    {
+      "name": "Certificates & TC Generator",
+      "status": "PASS",
+      "details": "/certificates 200 OK"
+    },
+    {
+      "name": "Student PVC ID Card Generator",
+      "status": "PASS",
+      "details": "/id-cards 200 OK"
+    },
+    {
+      "name": "School Profile & Role Permissions",
+      "status": "PASS",
+      "details": "/settings 200 OK"
+    }
+  ],
+  "crudWorkflows": [
+    {
+      "name": "Super-Admin / Institutional Login",
+      "status": "PASS",
+      "details": "JWT token issued"
+    },
+    {
+      "name": "Edit Subject Allotment (PUT /allotments/43)",
+      "status": "PASS",
+      "details": "200 OK - No 404"
+    },
+    {
+      "name": "Create Fee Structure & Live Forecast Engine",
+      "status": "PASS",
+      "details": "Structure saved & Forecast computed"
+    },
+    {
+      "name": "RBAC Matrix Permission Update (PUT /permissions/matrix/teacher)",
+      "status": "PASS",
+      "details": "Dynamic update verified"
+    },
+    {
+      "name": "Attendance Roll Submission (POST /attendance)",
+      "status": "PASS",
+      "details": "Daily roll submitted"
+    },
+    {
+      "name": "Homework Assignment Creation (POST /homework)",
+      "status": "PASS",
+      "details": "Assignment dispatched"
+    },
+    {
+      "name": "Institutional Notice Publication (POST /comms/notices)",
+      "status": "PASS",
+      "details": "Circular published"
+    },
+    {
+      "name": "Parent Transport Scoping (Ward-Only Bus)",
+      "status": "PASS",
+      "details": "Whole-school fleet hidden, ward bus shown"
+    },
+    {
+      "name": "Parent Library Scoping (Ward-Only Books)",
+      "status": "PASS",
+      "details": "Other students hidden, ward loans shown"
+    },
+    {
+      "name": "Parent Hostel Scoping (Ward-Only Room)",
+      "status": "PASS",
+      "details": "Other dorms hidden, ward room shown"
+    }
+  ],
+  "summary": {
+    "total": 33,
+    "passed": 33,
+    "failed": 0
+  }
+}

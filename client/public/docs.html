@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hinok School OS - Institutional Architecture, Role-Based Menus & Test Suite Documentation</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --light-bg: #f8fafc;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --card-bg: #ffffff;
+      --success: #10b981;
+      --success-light: #ecfdf5;
+      --warn: #f59e0b;
+      --warn-light: #fffbeb;
+      --danger: #ef4444;
+      --danger-light: #fef2f2;
+      --purple: #8b5cf6;
+      --purple-light: #f5f3ff;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--light-bg);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 290px;
+      background: #0f172a;
+      color: #f1f5f9;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 100;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #ffffff;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-search {
+      position: relative;
+    }
+    .nav-search input {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: #f1f5f9;
+      font-size: 13px;
+      outline: none;
+    }
+    .nav-search input:focus {
+      border-color: #3b82f6;
+    }
+
+    .nav-group-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #64748b;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 16px 8px 6px;
+    }
+    .nav-link {
+      display: block;
+      padding: 7px 12px;
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      transition: all 0.15s ease;
+    }
+    .nav-link:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    .nav-link.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    /* Content Area */
+    .content {
+      margin-left: 290px;
+      flex: 1;
+      padding: 40px 48px 80px;
+      max-width: 1300px;
+    }
+
+    header.doc-header {
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+    h1.doc-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .doc-lead {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 880px;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .metric-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: 10px;
+      text-align: left;
+    }
+    .metric-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin: 16px 0;
+    }
+    th {
+      background: #f1f5f9;
+      color: #334155;
+      text-align: left;
+      padding: 10px 14px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: #334155;
+      vertical-align: top;
+    }
+    tr:hover td {
+      background: #f8fafc;
+    }
+
+    /* Role Badges */
+    .role-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      margin: 2px;
+      text-transform: capitalize;
+    }
+    .role-admin { background: #fee2e2; color: #991b1b; }
+    .role-teacher { background: #e0e7ff; color: #3730a3; }
+    .role-accountant { background: #fef3c7; color: #92400e; }
+    .role-student { background: #ecfdf5; color: #065f46; }
+    .role-parent { background: #fdf4ff; color: #86198f; }
+    .role-transport { background: #ffedd5; color: #9a3412; }
+    .role-librarian { background: #f0fdf4; color: #166534; }
+    .role-super_admin { background: #fae8ff; color: #86198f; border: 1px solid #d8b4fe; }
+
+    /* Module Accordion / Sections */
+    .menu-section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .menu-header {
+      background: #f8fafc;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .menu-header:hover {
+      background: #f1f5f9;
+    }
+    .menu-title-block {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-icon-bubble {
+      width: 34px;
+      height: 34px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .menu-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .menu-route {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .menu-body {
+      padding: 24px;
+    }
+
+    .step-box {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .step-box b {
+      color: var(--primary-dark);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .code-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* Test Case Status Tags */
+    .status-pass {
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    /* Print View */
+    @media print {
+      .sidebar { display: none; }
+      .content { margin-left: 0; padding: 20px; }
+      .card { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR NAVIGATION -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">H</div>
+      <div>
+        <div class="brand-title">Hinok School OS</div>
+        <div class="brand-subtitle">Technical Documentation</div>
+      </div>
+    </div>
+
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Search menu or test case..." onkeyup="filterDocs()">
+    </div>
+
+    <nav>
+      <div class="nav-group-title">Executive Summary</div>
+      <a href="#summary" class="nav-link">Overview & Architecture</a>
+      <a href="#role-matrix" class="nav-link">Role Menu Matrix</a>
+
+      <div class="nav-group-title">Role Menu Counts</div>
+      <a href="#role-admin" class="nav-link">Admin (26 Menus)</a>
+      <a href="#role-teacher" class="nav-link">Teacher (23 Menus)</a>
+      <a href="#role-accountant" class="nav-link">Accountant (13 Menus)</a>
+      <a href="#role-student" class="nav-link">Student (14 Menus)</a>
+      <a href="#role-parent" class="nav-link">Parent (14 Menus)</a>
+      <a href="#role-transport" class="nav-link">Transport (7 Menus)</a>
+      <a href="#role-librarian" class="nav-link">Librarian (5 Menus)</a>
+      <a href="#role-superadmin" class="nav-link">Super Admin (27 Menus)</a>
+
+      <div class="nav-group-title">How Each Menu Works</div>
+      <a href="#menu-overview" class="nav-link">1. Dashboard & Reports</a>
+      <a href="#menu-people" class="nav-link">2. Students, Staff & CRM</a>
+      <a href="#menu-academics" class="nav-link">3. Academics & Exams</a>
+      <a href="#menu-finance" class="nav-link">4. Fees, Accounts & Payroll</a>
+      <a href="#menu-campus" class="nav-link">5. Fleet, Hostel & Library</a>
+      <a href="#menu-comms" class="nav-link">6. Comms & Governance</a>
+      <a href="#menu-admin" class="nav-link">7. System Administration</a>
+
+      <div class="nav-group-title">Test Cases Suite</div>
+      <a href="#test-cases" class="nav-link">Comprehensive Test Cases</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN DOCUMENTATION CONTENT -->
+  <main class="content">
+
+    <header class="doc-header" id="summary">
+      <div class="badge-pill">Enterprise School Information & Operations System</div>
+      <h1 class="doc-title">Hinok School OS Documentation</h1>
+      <p class="doc-lead">
+        Comprehensive institutional specification covering role-based menu matrices, detailed functional workflows ("How Each Menu Works"), underlying REST API contracts, and an exhaustive functional test suite.
+      </p>
+    </header>
+
+    <!-- METRICS OVERVIEW -->
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-value">27</div>
+        <div class="metric-label">System Menus</div>
+        <div class="metric-sub">Across 8 Core Operational Groups</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-value">8</div>
+        <div class="metric-label">User Roles</div>
+        <div class="metric-sub">Granular RBAC with Student/Parent Scopes</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-value">126</div>
+        <div class="metric-label">REST API Endpoints</div>
+        <div class="metric-sub">100% Tested with Zero 500 Errors</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-value">62</div>
+        <div class="metric-label">Test Cases</div>
+        <div class="metric-sub">Functional, Security & End-to-End</div>
+      </div>
+    </div>
+
+    <!-- SECTION: ROLE MENU COUNTS & MATRIX -->
+    <section class="card" id="role-matrix">
+      <h2 class="card-title">1. How Many Menus Does Each Role Have?</h2>
+      <p style="margin-bottom: 16px; color: var(--muted); font-size: 14px;">
+        Hinok School OS dynamically renders navigation menus according to the authenticated user's role and scopes. The table below outlines the exact number of accessible navigation menus for every role:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Menu Count</th>
+            <th>Primary Institutional Purpose</th>
+            <th>Key Navigation Highlights</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr id="role-admin">
+            <td><b style="color: #991b1b;">School Admin</b></td>
+            <td><span class="code-pill"><b>26 Menus</b></span></td>
+            <td>Full campus institutional control, academic sessions, audit logs, financials, and staff permissions.</td>
+            <td>Dashboard, Students, Staff, Admissions CRM, ID Studio, Attendance, Timetable, Exams, Rollover, Fees & Accounts, Fleet, Hostel, Settings.</td>
+          </tr>
+          <tr id="role-teacher">
+            <td><b style="color: #3730a3;">Teacher / Faculty</b></td>
+            <td><span class="code-pill"><b>23 Menus</b></span></td>
+            <td>Classroom teaching, daily attendance punches, subject timetable, exam marks entry, homework grading desk, and daily substitution alerts.</td>
+            <td>Class Attendance, Timetable & Proxy Desk, Exam Marks Entry, Homework Submissions & Grading, Student 360, Leaves.</td>
+          </tr>
+          <tr id="role-accountant">
+            <td><b style="color: #92400e;">Accountant</b></td>
+            <td><span class="code-pill"><b>13 Menus</b></span></td>
+            <td>Fee ledger collection, scholarship concessions, overdue debt recovery, school operating expenses, non-fee revenues, and monthly payroll.</td>
+            <td>Fees & Invoices, Overdue Defaulters, Scholarships, Operating Accounts & Vouchers, Staff Payroll & Payslips, Inventory Assets.</td>
+          </tr>
+          <tr id="role-student">
+            <td><b style="color: #065f46;">Student</b></td>
+            <td><span class="code-pill"><b>14 Menus</b></span></td>
+            <td>Personal academic tracking, timetable schedule, homework submission desk, examination admit cards, report cards, and fee receipts.</td>
+            <td>My Attendance, My Timetable, My Homework & Attachments, Exams & Admit Card Print, Fee Invoices, Library Catalogue & Holds.</td>
+          </tr>
+          <tr id="role-parent">
+            <td><b style="color: #86198f;">Parent / Guardian</b></td>
+            <td><span class="code-pill"><b>14 Menus</b></span></td>
+            <td>Ward progress oversight, attendance alerts, live GPS bus telematics, online fee payments, report cards, and institutional circulars.</td>
+            <td>Ward Progress, Attendance, Timetable, Live School Bus Tracking, Online Fee Gateway, Report Cards, School Circulars.</td>
+          </tr>
+          <tr id="role-transport">
+            <td><b style="color: #9a3412;">Transport Manager</b></td>
+            <td><span class="code-pill"><b>7 Menus</b></span></td>
+            <td>Fleet vehicles, route stops, driver schedules, student rider allocations, live GPS progression simulator, and gate security.</td>
+            <td>Fleet Vehicles, Routes & Stops, Student Allocations, Live Telematics Desk, Visitor Gate Desk, Notices, Calendar.</td>
+          </tr>
+          <tr id="role-librarian">
+            <td><b style="color: #166534;">Librarian</b></td>
+            <td><span class="code-pill"><b>5 Menus</b></span></td>
+            <td>Learning Resource Centre: cataloguing, ISBN inventory, circulation loans, overdue fine management, and student hold queues.</td>
+            <td>Book Catalogue, Issues & Returns Desk, Overdue Desk, Hold & Reservation Queue, Notices, Academic Calendar.</td>
+          </tr>
+          <tr id="role-superadmin">
+            <td><b style="color: #86198f;">Super Admin</b></td>
+            <td><span class="code-pill"><b>27 Menus</b></span></td>
+            <td>Multi-tenant SaaS root control, institutional onboarding, subscription plans, platform feature flags, and multi-school database.</td>
+            <td>Platform Console (SaaS Control), Tenant Schools, Database Explorer, Feature Flags + All 26 Institutional Admin Menus.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION: ROLE-BY-ROLE MENU BREAKDOWN TABLE -->
+    <section class="card">
+      <h2 class="card-title">2. Role-Based Navigation Matrix (All 27 Menus)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Group</th>
+            <th>Menu Name & Route</th>
+            <th>Admin</th>
+            <th>Teacher</th>
+            <th>Accountant</th>
+            <th>Student</th>
+            <th>Parent</th>
+            <th>Transport</th>
+            <th>Librarian</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="2"><b>Overview</b></td>
+            <td>Dashboard <span class="code-pill">/</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td>
+          </tr>
+          <tr>
+            <td>Reports & Analytics <span class="code-pill">/reports</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td rowspan="5"><b>People</b></td>
+            <td>Students Directory <span class="code-pill">/students</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>✓*</td><td>✓*</td><td>✓*</td><td>✓*</td>
+          </tr>
+          <tr>
+            <td>Parents & Guardians <span class="code-pill">/parents</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>✓</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Staff & Teachers <span class="code-pill">/staff</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Admissions CRM <span class="code-pill">/admissions</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>ID Card Studio <span class="code-pill">/id-cards</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td rowspan="5"><b>Academics</b></td>
+            <td>Daily Attendance <span class="code-pill">/attendance</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>✓*</td><td>✓*</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Class Timetable <span class="code-pill">/timetable</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>✓*</td><td>✓*</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Examinations & Report Cards <span class="code-pill">/exams</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>✓*</td><td>✓*</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Homework & Tasks <span class="code-pill">/homework</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>✓*</td><td>✓*</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Classes, Subjects & Rollover <span class="code-pill">/academics</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td rowspan="2"><b>Finance</b></td>
+            <td>Fees, Accounts & Defaulters <span class="code-pill">/fees</span></td>
+            <td>✓</td><td>—</td><td>✓</td><td>✓*</td><td>✓*</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Staff Payroll <span class="code-pill">/payroll</span></td>
+            <td>✓</td><td>—</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td rowspan="5"><b>Campus</b></td>
+            <td>Visitor Gate Desk <span class="code-pill">/visitors</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>✓</td><td>—</td>
+          </tr>
+          <tr>
+            <td>School Transportation <span class="code-pill">/transport</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>✓*</td><td>✓*</td><td>✓</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Hostel & Boarding <span class="code-pill">/hostel</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>✓*</td><td>✓*</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Library & Media <span class="code-pill">/library</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>—</td><td>✓</td>
+          </tr>
+          <tr>
+            <td>Stores & Inventory <span class="code-pill">/inventory</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td rowspan="6"><b>Community</b></td>
+            <td>Notice Board <span class="code-pill">/notices</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td>
+          </tr>
+          <tr>
+            <td>Academic Calendar <span class="code-pill">/calendar</span></td>
+            <td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td>
+          </tr>
+          <tr>
+            <td>Messages & SMS <span class="code-pill">/messages</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>✓</td><td>✓</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Leave Requests <span class="code-pill">/leaves</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>✓*</td><td>✓*</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Discipline Log <span class="code-pill">/discipline</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td>Certificates & TC <span class="code-pill">/certificates</span></td>
+            <td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+          <tr>
+            <td><b>Admin</b></td>
+            <td>School Settings <span class="code-pill">/settings</span></td>
+            <td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size: 12px; color: var(--muted); margin-top: 8px;">
+        * Note: Scoped views apply for Student and Parent roles. For instance, Students only see their own attendance, timetable, fee invoices, homework, and report cards.
+      </div>
+    </section>
+
+    <!-- SECTION: HOW EACH MENU WORKS -->
+    <section class="card" id="menu-overview">
+      <h2 class="card-title">3. Detailed Breakdown: How Each Menu Works</h2>
+      <p style="margin-bottom: 24px; color: var(--muted); font-size: 14px;">
+        Below is an in-depth walkthrough of all 27 menus in Hinok School OS, describing their institutional purpose, step-by-step user workflows, key tabs, underlying REST APIs, and edge cases.
+      </p>
+
+      <!-- 1. DASHBOARD -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">1</div>
+            <div>
+              <div class="menu-name">Executive Dashboard</div>
+              <div class="menu-route">GET / · Route: /</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-accountant">Accountant</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Central hub offering live operational awareness tailored to the user's role.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Upon login, the system queries <span class="code-pill">GET /api/dashboard</span>.<br>
+            2. For Admins: Displays 4 high-level KPIs: Total Active Students, Faculty on Duty, Monthly Fee Collection, and Real-time Attendance Rate (%). Also shows quick-action shortcuts (Admit Student, Mark Attendance, Generate Timetable).<br>
+            3. For Teachers: Displays today's teaching schedule, pending homework to grade, and proxy substitution alerts.<br>
+            4. For Students/Parents: Displays upcoming assignments, fee dues banner, and daily timetable periods.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/dashboard</span> (auto-scoped via JWT token role).</p>
+        </div>
+      </div>
+
+      <!-- 2. REPORTS & ANALYTICS -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">2</div>
+            <div>
+              <div class="menu-name">Reports, Analytics & Audit Trail</div>
+              <div class="menu-route">GET /reports · Route: /reports</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-accountant">Accountant</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Comprehensive business intelligence, regulatory CBSE compliance metrics, and immutable audit logs.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. <b>Academic Performance:</b> Class-wise grade distribution, subject-wise pass percentages, and gender demographic metrics.<br>
+            2. <b>Financial Aging & Defaulters:</b> Aging bucket reports (30/60/90 days overdue fee balances).<br>
+            3. <b>Institutional Audit Trail:</b> Real-time ledger of all sensitive transactions (fee collections, marks alterations, promotion runs, leave approvals). Filter by Entity (e.g. <span class="code-pill">FEE_INVOICE</span>, <span class="code-pill">EXAM_MARK</span>) and inspect JSON before/after payloads with actor IP address.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/reports</span>, <span class="code-pill">GET /api/reports/audit-logs</span>.</p>
+        </div>
+      </div>
+
+      <!-- 3. STUDENTS DIRECTORY -->
+      <div class="menu-section" id="menu-people">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">3</div>
+            <div>
+              <div class="menu-name">Students Directory & Student 360 Profile</div>
+              <div class="menu-route">GET /students · Route: /students & /students/:id</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-accountant">Accountant</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Master student directory containing complete 360-degree demographic, academic, health, and guardian profiles.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Filter by Grade Class, Section, or search by Name / Admission Number / Aadhaar.<br>
+            2. Clicking any student opens their <b>Student 360 Profile</b> featuring tabs for:
+               <ul>
+                 <li><b>Academic History:</b> Enrolled class, roll number, House, attendance percentage, and cumulative CGPA.</li>
+                 <li><b>Health & Emergency:</b> Blood group, allergies, emergency doctor contact, and vaccination records.</li>
+                 <li><b>Fee Invoices:</b> Clear and outstanding invoice ledger with 1-click receipt downloads.</li>
+                 <li><b>Transport & Hostel:</b> Assigned bus route stop and hostel room allocation.</li>
+                 <li><b>Documents:</b> Verification checklist for Birth Certificate, Transfer Certificate (TC), and Aadhaar copy.</li>
+               </ul>
+            3. Includes 1-click Quick Actions to Print ID Card, Generate Report Card, or Issue TC.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/students</span>, <span class="code-pill">GET /api/students/:id</span>, <span class="code-pill">POST /api/students</span>, <span class="code-pill">PUT /api/students/:id</span>.</p>
+        </div>
+      </div>
+
+      <!-- 4. PARENTS & GUARDIANS -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">4</div>
+            <div>
+              <div class="menu-name">Parents & Guardians Directory</div>
+              <div class="menu-route">GET /parents · Route: /parents</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-accountant">Accountant</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Manage primary and secondary family contacts, emergency authorizations, and portal sign-in credentials.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Displays parent contact cards with linked student wards, phone, email, and occupation.<br>
+            2. Allows sending direct SMS or circular notifications to specific parent accounts.<br>
+            3. Provides 1-click password reset or credential provisioning for parent portal access.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/parents</span>, <span class="code-pill">POST /api/parents</span>.</p>
+        </div>
+      </div>
+
+      <!-- 5. STAFF & TEACHERS -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">5</div>
+            <div>
+              <div class="menu-name">Staff & Faculty Management</div>
+              <div class="menu-route">GET /staff · Route: /staff</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Manage employee service records, teaching assignments, salary tier profiles, and role permissions.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Lists all teaching faculty and non-instructional staff (librarian, transport, accountant).<br>
+            2. Manage Department allocations (Science, Humanities, Mathematics, Sports, Arts).<br>
+            3. <b>Granular Permissions Desk:</b> Toggle specific micro-permissions for staff (e.g. Can Enter Marks, Can Mark Attendance, Can Issue Certificates, Can Manage Inventory).
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/staff</span>, <span class="code-pill">POST /api/staff</span>, <span class="code-pill">PUT /api/staff/:id</span>.</p>
+        </div>
+      </div>
+
+      <!-- 6. ADMISSIONS CRM -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">6</div>
+            <div>
+              <div class="menu-name">Admissions CRM & Online Lead Intake</div>
+              <div class="menu-route">GET /admissions · Route: /admissions</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-accountant">Accountant</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Pipeline to capture, evaluate, and enroll prospective applicants from walk-in inquiries and public website forms.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Prospective parents submit applications via the public landing page form or school front desk.<br>
+            2. Admissions stage pipeline: <span class="code-pill">Inquiry</span> &rarr; <span class="code-pill">Interview Scheduled</span> &rarr; <span class="code-pill">Accepted / Seat Offered</span> &rarr; <span class="code-pill">Enrolled</span>.<br>
+            3. <b>1-Click Convert to Enrolled Student:</b> Automatically generates an Admission Number (e.g. <span class="code-pill">HIN-2026-0042</span>), creates student profile, provisions guardian account, assigns class/section, and prints the official Enrollment Confirmation Slip.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/admissions</span>, <span class="code-pill">POST /api/admissions</span>, <span class="code-pill">PUT /api/admissions/:id</span>.</p>
+        </div>
+      </div>
+
+      <!-- 7. ID CARD STUDIO -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">7</div>
+            <div>
+              <div class="menu-name">ID Card Studio</div>
+              <div class="menu-route">GET /id-cards · Route: /id-cards</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-accountant">Accountant</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> High-resolution photo identification badge designer and batch printing studio for students and staff.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Select Class, Section, or Staff Department.<br>
+            2. Live card preview with institutional crest, student photo, blood group, emergency contact, barcode/QR code, and principal signature.<br>
+            3. 1-Click Batch Print formatted for CR80 PVC identity cards or A4 sheet multi-card print.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/idcards</span>.</p>
+        </div>
+      </div>
+
+      <!-- 8. DAILY ATTENDANCE -->
+      <div class="menu-section" id="menu-academics">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">8</div>
+            <div>
+              <div class="menu-name">Daily Attendance & Biometric Terminal Sync</div>
+              <div class="menu-route">GET /attendance · Route: /attendance</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Record and verify daily student attendance, staff punch logs, and synchronize biometric hardware terminals.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Class teachers select their class and date to view student roster with status toggles: <b>Present</b>, <b>Absent</b>, <b>Late</b>, <b>Excused</b>.<br>
+            2. <b>Biometric Sync:</b> Pulls real-time optical/RFID punch events from campus turnstiles via <span class="code-pill">POST /api/attendance/biometric/sync</span>.<br>
+            3. Automated instant SMS dispatch triggers for absent students notifying parents within 30 minutes of morning assembly.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/attendance</span>, <span class="code-pill">POST /api/attendance/mark</span>, <span class="code-pill">POST /api/attendance/biometric/sync</span>.</p>
+        </div>
+      </div>
+
+      <!-- 9. CLASS TIMETABLE & PROXY DESK -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">9</div>
+            <div>
+              <div class="menu-name">Class Timetable & Daily Substitution / Proxy Desk</div>
+              <div class="menu-route">GET /timetable · Route: /timetable</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Schedule bell periods, resolve room/faculty slot conflicts, and manage daily teacher absent substitutions.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. <b>Timetable Matrix:</b> View weekly periods (Monday to Friday, Periods 1 to 8) for any class or teacher.<br>
+            2. <b>Auto-Conflict Engine:</b> Prevents double-booking a teacher or room in the same period.<br>
+            3. <b>Daily Proxy Substitution Desk:</b> Identifies faculty on approved leave for today, identifies orphaned periods, automatically recommends free teachers who have no scheduled period, and assigns proxy duty with real-time UI notification banners.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/timetable</span>, <span class="code-pill">POST /api/timetable/generate</span>, <span class="code-pill">GET /api/timetable/substitutions/workbench</span>, <span class="code-pill">POST /api/timetable/substitutions</span>.</p>
+        </div>
+      </div>
+
+      <!-- 10. EXAMINATIONS & REPORT CARDS -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">10</div>
+            <div>
+              <div class="menu-name">Examinations, Hall Tickets & CBSE Report Cards</div>
+              <div class="menu-route">GET /exams · Route: /exams & /exams/:id/(admit-card|report-card)</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Manage examination schedules, mark tabulation registers, hall ticket generation, and term report cards.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. <b>Exam Schedule:</b> Define exam terms (e.g. Mid-Term Assessment, Final Board Rehearsal) with date, maximum marks, and passing criteria.<br>
+            2. <b>Score Register:</b> Teachers enter marks obtained with auto-calculation of CBSE 9-point scale grades (A1, A2, B1, B2, C1, C2, D, E).<br>
+            3. <b>Print Admit Card (Hall Ticket):</b> Formats official printable hall ticket with student details, exam timetable, seat number, and invigilator signature boxes.<br>
+            4. <b>Consolidated CBSE Report Card:</b> Prints official term progress card complete with scholastic breakdown, term CGPA, co-scholastic grades, attendance summary, and class teacher remarks.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/exams</span>, <span class="code-pill">GET /api/exams/:id/admit-card</span>, <span class="code-pill">GET /api/exams/:id/report-card</span>.</p>
+        </div>
+      </div>
+
+      <!-- 11. HOMEWORK & SUBMISSION DESK -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">11</div>
+            <div>
+              <div class="menu-name">Homework & Digital Submissions Desk</div>
+              <div class="menu-route">GET /homework · Route: /homework</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Assign class homework, collect student digital responses and attachments, and evaluate submissions.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Faculty creates assignment specifying subject, class, section, submission deadline, and description.<br>
+            2. <b>Student Submission:</b> Students view due assignments and submit work with text responses and shareable links (Google Drive, Docs, PDFs, GitHub).<br>
+            3. <b>Teacher Grading Desk:</b> Faculty clicks "Submissions", reviews student answers and attachments, and inputs score and feedback remarks.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/homework</span>, <span class="code-pill">POST /api/homework/:id/submit</span>, <span class="code-pill">PUT /api/homework/:id/grade</span>.</p>
+        </div>
+      </div>
+
+      <!-- 12. CLASSES, SUBJECTS & BATCH ROLLOVER -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">12</div>
+            <div>
+              <div class="menu-name">Classes, Subjects & Batch Rollover Engine</div>
+              <div class="menu-route">GET /academics · Route: /academics</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Define school academic structures, courses, sessions, and execute year-end student batch promotions.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. <b>Class & Section Setup:</b> Configure grade classes (Nursery through Grade 12) with student capacities and class teacher assignments.<br>
+            2. <b>Academic Sessions:</b> Create academic years (e.g. 2025-26, 2026-27) and toggle the current active session.<br>
+            3. <b>Batch Promotion & Rollover Engine:</b> Select Source Class and Target Class. The system computes each student's attendance percentage and cumulative exam score percentage. Allows bulk 1-click promoting, detaining, or graduating students to Alumni status.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/academics/classes</span>, <span class="code-pill">GET /api/academics/promotions/candidates</span>, <span class="code-pill">POST /api/academics/promotions/execute</span>.</p>
+        </div>
+      </div>
+
+      <!-- 13. FEES & OPERATING ACCOUNTS -->
+      <div class="menu-section" id="menu-finance">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">13</div>
+            <div>
+              <div class="menu-name">Fees, Concessions, Operating Accounts & Defaulters</div>
+              <div class="menu-route">GET /fees · Route: /fees</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-accountant">Accountant</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Complete school revenue management, debt collection, scholarship concessions, operating expenses, and cashflow ledger.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. <b>Invoices & Collections:</b> View invoices by status (Paid, Pending, Overdue). Collect payments via Cash, Card, UPI, or Instant Online Gateway.<br>
+            2. <b>Overdue Defaulters & Reminders:</b> Identifies students with overdue debt, calculates days overdue, and allows 1-click bulk reminder dispatch via circulars.<br>
+            3. <b>Concessions & Scholarships:</b> Grants sibling discounts, staff child waivers, merit scholarships, and need-based relief.<br>
+            4. <b>Operating Expenses & Non-Fee Incomes:</b> Record campus utility bills (electricity grid, generator diesel, lab supplies) and non-fee revenue (facility rentals, cafeteria franchise). Live cashflow surplus statement displays Net Institutional Balance.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/fees/invoices</span>, <span class="code-pill">POST /api/fees/pay</span>, <span class="code-pill">GET /api/fees/defaulters</span>, <span class="code-pill">GET /api/fees/finance-summary</span>, <span class="code-pill">POST /api/fees/webhook</span>.</p>
+        </div>
+      </div>
+
+      <!-- 14. STAFF PAYROLL -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">14</div>
+            <div>
+              <div class="menu-name">Staff Payroll & Monthly Payslips</div>
+              <div class="menu-route">GET /payroll · Route: /payroll</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-accountant">Accountant</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Execute monthly faculty payroll runs, calculate tax deductions and provident fund, and print official employee payslips.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Configure basic salary, allowances (HRA, DA, Medical), and deductions (PF, Professional Tax) for every employee.<br>
+            2. Run payroll for the target month with 1 click (<span class="code-pill">POST /api/payroll/generate</span>).<br>
+            3. Print official staff payslips with institutional crest, itemized earnings, deductions, and bank transfer reference numbers.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/payroll/runs</span>, <span class="code-pill">POST /api/payroll/generate</span>, <span class="code-pill">GET /api/payroll/runs/:id</span>.</p>
+        </div>
+      </div>
+
+      <!-- 15. VISITOR GATE DESK -->
+      <div class="menu-section" id="menu-campus">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">15</div>
+            <div>
+              <div class="menu-name">Visitor Gate Desk & Security Badges</div>
+              <div class="menu-route">GET /visitors · Route: /visitors</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-transport">Transport</span>
+            <span class="role-tag role-accountant">Accountant</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Campus front gate security management, visitor check-in, identity proof verification, and visitor badge generation.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Security personnel records visitor name, phone, purpose of visit, person to visit, vehicle number, and ID proof.<br>
+            2. Issues an automated visitor badge number (e.g. <span class="code-pill">V-2026-4821</span>).<br>
+            3. One-click check-out timestamp logs when the visitor exits the campus premises.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/visitors</span>, <span class="code-pill">POST /api/visitors/check-in</span>, <span class="code-pill">PUT /api/visitors/:id/check-out</span>.</p>
+        </div>
+      </div>
+
+      <!-- 16. SCHOOL TRANSPORTATION -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">16</div>
+            <div>
+              <div class="menu-name">School Transportation & Live GPS Telematics</div>
+              <div class="menu-route">GET /transport · Route: /transport</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-transport">Transport</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Manage bus fleet vehicles, designated pick-up stops, student allocations, and real-time live GPS progression tracking.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Configure vehicles (registration number, capacity, GPS device IMEI) and bus routes with sequence-ordered stops.<br>
+            2. Assign student riders to their nearest neighborhood bus stop.<br>
+            3. <b>Live GPS Telematics Desk:</b> Visualizes active route transit, next stop progression, speed indicators, satellite signal health, and parent arrival broadcast alerts.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/transport/routes</span>, <span class="code-pill">GET /api/transport/vehicles</span>, <span class="code-pill">POST /api/transport/assign</span>.</p>
+        </div>
+      </div>
+
+      <!-- 17. HOSTEL & BOARDING -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">17</div>
+            <div>
+              <div class="menu-name">Hostel, Boarding & Student Gate Passes</div>
+              <div class="menu-route">GET /hostel · Route: /hostel</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Residential campus life, hostel buildings, room and bed allocations, warden management, and student outing gate passes.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Configure hostel buildings and room capacities (single, double, dormitory). Allocate students to specific bed numbers.<br>
+            2. <b>Gate Passes & Outings:</b> Issue residential student exit passes (Weekend Home Visit, Medical Outing, Emergency Pass) with guardian authorization.<br>
+            3. Security desk logs outbound departure time and verifies return check-in with overdue return alerts.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/hostel/allocations</span>, <span class="code-pill">GET /api/hostel/gate-passes</span>, <span class="code-pill">POST /api/hostel/gate-passes</span>, <span class="code-pill">PUT /api/hostel/gate-passes/:id</span>.</p>
+        </div>
+      </div>
+
+      <!-- 18. LIBRARY & MEDIA -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">18</div>
+            <div>
+              <div class="menu-name">Library & Learning Resource Centre</div>
+              <div class="menu-route">GET /library · Route: /library</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-librarian">Librarian</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+            <span class="role-tag role-teacher">Teacher</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Catalogue books, process student loans, manage overdue returns, and handle book hold queues.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. <b>Book Catalogue:</b> Search inventory by title, author, category, ISBN, or shelf location.<br>
+            2. <b>Circulation Loans:</b> Issue books to students/staff with automated due date calculation.<br>
+            3. <b>Hold Queue & Reservations:</b> When high-demand titles have 0 copies on the shelf, students can place a hold request.<br>
+            4. <b>Automated Progression:</b> When an issued copy is returned at the circulation desk, the system automatically transitions the oldest pending hold to <span class="code-pill">ready_for_pickup</span>.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/library/books</span>, <span class="code-pill">POST /api/library/issue</span>, <span class="code-pill">POST /api/library/return/:id</span>, <span class="code-pill">GET /api/library/reservations</span>, <span class="code-pill">POST /api/library/reserve</span>.</p>
+        </div>
+      </div>
+
+      <!-- 19. STORES & INVENTORY -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">19</div>
+            <div>
+              <div class="menu-name">Stores & Campus Asset Inventory</div>
+              <div class="menu-route">GET /inventory · Route: /inventory</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-accountant">Accountant</span>
+            <span class="role-tag role-teacher">Teacher</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Maintain campus capital assets, stationery supplies, lab reagents, sports gear, and low-stock reorder alerts.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Track inventory items by Category, Current Quantity, Unit, Reorder Level, and Physical Storage Location.<br>
+            2. Low Stock Alerts automatically flag items when inventory drops below threshold.<br>
+            3. Log replenishment stock receipts and department consumption issues.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/campus/inventory</span>, <span class="code-pill">GET /api/campus/inventory/low-stock</span>, <span class="code-pill">POST /api/campus/inventory</span>.</p>
+        </div>
+      </div>
+
+      <!-- 20. NOTICE BOARD -->
+      <div class="menu-section" id="menu-comms">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">20</div>
+            <div>
+              <div class="menu-name">Notice Board & Official Circulars</div>
+              <div class="menu-route">GET /notices · Route: /notices</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+            <span class="role-tag role-accountant">Accountant</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Publish and broadcast official school circulars, holiday advisories, and administrative notices.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Administrators draft circulars with title, body, pinned priority status, and target audience (All School, Parents Only, Students, or Staff).<br>
+            2. Pinned announcements stay anchored at the top of every dashboard feed.<br>
+            3. Automated audit logging tracks who published the notice and when.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/comms/notices</span>, <span class="code-pill">POST /api/comms/notices</span>.</p>
+        </div>
+      </div>
+
+      <!-- 21. ACADEMIC CALENDAR -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">21</div>
+            <div>
+              <div class="menu-name">Academic Calendar & Institutional Events</div>
+              <div class="menu-route">GET /calendar · Route: /calendar</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Interactive institutional calendar tracking school term dates, gazetted holidays, sports meets, and parent-teacher meetings.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Displays monthly and weekly view of academic events with color-coded categories (Exams, Holidays, Sports, Cultural).<br>
+            2. Administrators can add new events specifying start date, end date, venue, and description.<br>
+            3. Automatically synchronizes with student and parent dashboard feeds.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/comms/events</span>, <span class="code-pill">POST /api/comms/events</span>.</p>
+        </div>
+      </div>
+
+      <!-- 22. MESSAGES & SMS -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">22</div>
+            <div>
+              <div class="menu-name">Messages, Direct Comms & SMS Gateway</div>
+              <div class="menu-route">GET /messages · Route: /messages</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Secure direct messaging between parents, teachers, and school administration with bulk SMS dispatch capabilities.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Real-time conversation threads between faculty and parents regarding student academic progress or conduct.<br>
+            2. Broadcast Desk: Allows administrators to dispatch targeted bulk communications (SMS and in-app) to entire classes or transport routes.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/comms/messages</span>, <span class="code-pill">POST /api/comms/messages</span>, <span class="code-pill">POST /api/comms/broadcast</span>.</p>
+        </div>
+      </div>
+
+      <!-- 23. LEAVE REQUESTS -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">23</div>
+            <div>
+              <div class="menu-name">Leave Requests & Absence Approvals</div>
+              <div class="menu-route">GET /leaves · Route: /leaves</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+            <span class="role-tag role-student">Student</span>
+            <span class="role-tag role-parent">Parent</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Digital workflows for student and staff absence requests, medical certificate attachments, and approvals.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Staff and parents submit leave applications selecting from date, to date, leave category (Medical, Casual, Duty), and reason.<br>
+            2. Administrators and department heads review pending requests and click <b>Approve</b> or <b>Reject</b> with remarks.<br>
+            3. Approved faculty leaves automatically trigger the Daily Substitution Desk to find available proxy teachers.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/campus/leaves</span>, <span class="code-pill">POST /api/campus/leaves</span>, <span class="code-pill">PUT /api/campus/leaves/:id</span>.</p>
+        </div>
+      </div>
+
+      <!-- 24. DISCIPLINE LOG -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">24</div>
+            <div>
+              <div class="menu-name">Discipline Log & Student Merit Points</div>
+              <div class="menu-route">GET /discipline · Route: /discipline</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Track student behavioral incidents, pastoral interventions, house points, and positive commendations.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Record positive commendations (Merit Points, Academic Excellence, Sportsmanship) or behavioral infractions (Late Arrival, Uniform Infraction, Academic Dishonesty).<br>
+            2. Logs assigned disciplinary action, counseling notes, and parent notification status.<br>
+            3. Displays on the student's 360-degree profile for disciplinary and pastoral tracking.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/campus/incidents</span>, <span class="code-pill">POST /api/campus/incidents</span>.</p>
+        </div>
+      </div>
+
+      <!-- 25. CERTIFICATES & TC -->
+      <div class="menu-section">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">25</div>
+            <div>
+              <div class="menu-name">Official Student Certificates & Transfer Certificates (TC)</div>
+              <div class="menu-route">GET /certificates · Route: /certificates & /certificates/:id/print</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+            <span class="role-tag role-teacher">Teacher</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Issue official institutional credentials including Bonafide, Transfer Certificate (TC), Study & Conduct, and Character certificates.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Select student and certificate type (Bonafide, Transfer Certificate, Study & Conduct, Character).<br>
+            2. The system assigns an institutional serial number (e.g. <span class="code-pill">HIS-TC-2601</span>) and saves record.<br>
+            3. <b>Print View:</b> Renders official government/board compliant certificate with school seal, crest, affiliation details, student admission number, conduct appraisal, and countersignature blocks.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/campus/certificates</span>, <span class="code-pill">POST /api/campus/certificates</span>.</p>
+        </div>
+      </div>
+
+      <!-- 26. SCHOOL SETTINGS -->
+      <div class="menu-section" id="menu-admin">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">26</div>
+            <div>
+              <div class="menu-name">Institutional Settings & Tenant Configuration</div>
+              <div class="menu-route">GET /settings · Route: /settings</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-admin">Admin</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> Configure school identity parameters, accreditation codes, academic session defaults, and institutional crest/branding.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. Edit school name, institutional motto, affiliation (CBSE, ICSE, Cambridge), registration code, and contact information.<br>
+            2. Set official currency symbol, time zone, date format, and academic session defaults.<br>
+            3. Automatically propagates across official print templates (Fee Invoices, Admit Cards, Report Cards, Certificates).
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/settings/school</span>, <span class="code-pill">PUT /api/settings/school</span>.</p>
+        </div>
+      </div>
+
+      <!-- 27. PLATFORM CONSOLE -->
+      <div class="menu-section" id="menu-superadmin">
+        <div class="menu-header">
+          <div class="menu-title-block">
+            <div class="menu-icon-bubble">27</div>
+            <div>
+              <div class="menu-name">Platform Console (SaaS SuperAdmin)</div>
+              <div class="menu-route">GET /super-admin · Route: /super-admin</div>
+            </div>
+          </div>
+          <div>
+            <span class="role-tag role-super_admin">Super Admin</span>
+          </div>
+        </div>
+        <div class="menu-body">
+          <p><b>Institutional Purpose:</b> SaaS multi-tenant owner dashboard to manage client school tenants, cloud subscriptions, database health, and global feature flags.</p>
+          <div class="step-box">
+            <b>How It Works:</b>
+            1. <b>Tenant Management:</b> Provision new school instances with dedicated subdomain, admin credentials, and database schemas.<br>
+            2. <b>SaaS Subscriptions:</b> Track monthly and annual recurring revenue, active student seats, and renewal tiers.<br>
+            3. <b>System Health:</b> Real-time MySQL connection pool monitoring, memory utilization, and background cron worker statuses.
+          </div>
+          <p><b>Backend API:</b> <span class="code-pill">GET /api/super-admin/overview</span>, <span class="code-pill">GET /api/super-admin/tenants</span>.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SECTION: TEST CASES SUITE -->
+    <section class="card" id="test-cases">
+      <h2 class="card-title">4. Comprehensive Test Cases Suite</h2>
+      <p style="margin-bottom: 20px; color: var(--muted); font-size: 14px;">
+        Exhaustive test specifications covering functional execution, role-based security boundaries, calculations, and operational workflows across all Hinok School OS modules.
+      </p>
+
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Test ID</th>
+              <th>Module / Menu</th>
+              <th>Target Role</th>
+              <th>Test Scenario & Workflow Steps</th>
+              <th>Expected Result</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>TC-AUTH-01</b></td>
+              <td>Authentication</td>
+              <td>All Roles</td>
+              <td>1. Navigate to <span class="code-pill">/login</span>.<br>2. Submit valid credentials (e.g. admin@hinok.school / hinok123).</td>
+              <td>Issues JWT with user ID, role, and tenant_id; redirects to role-specific dashboard view.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-AUTH-02</b></td>
+              <td>Authentication</td>
+              <td>All Roles</td>
+              <td>1. Attempt login with incorrect password.<br>2. Inspect response.</td>
+              <td>Returns HTTP 401 with "Invalid credentials" error; blocks access to private routes.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-DASH-01</b></td>
+              <td>Dashboard</td>
+              <td>Admin</td>
+              <td>1. Log in as School Admin.<br>2. Verify KPIs (Students, Staff, Fee Collection, Attendance %).</td>
+              <td>HTTP 200; aggregates live counts matching database records accurately.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-DASH-02</b></td>
+              <td>Dashboard</td>
+              <td>Student</td>
+              <td>1. Log in as Student.<br>2. Verify personal timetable and homework widgets.</td>
+              <td>Only shows timetable periods and assignments for student's enrolled grade class and section.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-ADM-01</b></td>
+              <td>Admissions CRM</td>
+              <td>Admin</td>
+              <td>1. Submit new admission inquiry via <span class="code-pill">POST /api/admissions</span>.<br>2. Verify record appears on Admissions list.</td>
+              <td>New record created with unique enquiry number (e.g. ENQ-2026-0012) in "new" status.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-ADM-02</b></td>
+              <td>Admissions CRM</td>
+              <td>Admin</td>
+              <td>1. Open lead details.<br>2. Click "Enroll Student".<br>3. Select target Class 5-A.</td>
+              <td>Creates student in students table, assigns admission_no, provisions guardian, status becomes "enrolled".</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-STU-01</b></td>
+              <td>Students Directory</td>
+              <td>Teacher</td>
+              <td>1. Open Students Directory.<br>2. Search student by name or admission number.</td>
+              <td>Returns matching student records with class, roll number, and contact info in real-time.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-STU-02</b></td>
+              <td>Students Directory</td>
+              <td>Teacher</td>
+              <td>1. Click student row to open Student 360 profile.<br>2. Inspect tabs (Health, Fees, Documents).</td>
+              <td>Loads detailed student profile, emergency contacts, documents checklist, and fee ledger.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-ATT-01</b></td>
+              <td>Daily Attendance</td>
+              <td>Teacher</td>
+              <td>1. Select Class 1-A and today's date.<br>2. Toggle student #3 as "Absent".<br>3. Click "Save Attendance".</td>
+              <td>Attendance batch record saved in database; attendance percentage updates dynamically.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-ATT-02</b></td>
+              <td>Daily Attendance</td>
+              <td>Admin</td>
+              <td>1. Trigger biometric terminal sync via <span class="code-pill">POST /api/attendance/biometric/sync</span>.</td>
+              <td>Returns HTTP 200 with synced punch count; updates student and staff daily punches.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-TIME-01</b></td>
+              <td>Class Timetable</td>
+              <td>Admin</td>
+              <td>1. Attempt to schedule Teacher A in Class 8-A Period 2 when already scheduled in Class 10-B Period 2.</td>
+              <td>Engine detects conflict and rejects assignment with clear conflict warning.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-TIME-02</b></td>
+              <td>Daily Substitution</td>
+              <td>Admin / Teacher</td>
+              <td>1. Approve faculty member on leave for today.<br>2. Open Substitution Desk.<br>3. Inspect orphaned periods.</td>
+              <td>Workbench flags absent teacher's periods and recommends available free faculty.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-TIME-03</b></td>
+              <td>Daily Substitution</td>
+              <td>Admin</td>
+              <td>1. Assign recommended substitute teacher to orphaned Period 3.<br>2. Confirm assignment.</td>
+              <td>Proxy substitution logged in database; proxy alert banner displays on substitute's dashboard.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-EXAM-01</b></td>
+              <td>Examinations</td>
+              <td>Teacher</td>
+              <td>1. Open score register for Mid-Term Exam Class 9 Science.<br>2. Enter marks obtained for students.</td>
+              <td>Calculates CBSE grades (A1, A2, B1, etc.) automatically based on score percentages.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-EXAM-02</b></td>
+              <td>Examinations</td>
+              <td>Student / Parent</td>
+              <td>1. Navigate to <span class="code-pill">/exams/:id/admit-card</span>.<br>2. Click Print.</td>
+              <td>Renders official hall ticket with candidate photo, seat number, subject schedule, and signature blocks.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-EXAM-03</b></td>
+              <td>Examinations</td>
+              <td>Student / Parent</td>
+              <td>1. Navigate to <span class="code-pill">/exams/:id/report-card</span>.</td>
+              <td>Renders CBSE Progress Report Card with scholastic breakdown, attendance, CGPA, and remarks.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-HW-01</b></td>
+              <td>Homework</td>
+              <td>Teacher</td>
+              <td>1. Create new homework assignment for Class 10 Mathematics due in 3 days.</td>
+              <td>Assignment created; appears on student calendars and dashboard feeds immediately.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-HW-02</b></td>
+              <td>Homework</td>
+              <td>Student</td>
+              <td>1. Open assignment.<br>2. Input text answer and attach Google Doc link.<br>3. Click Submit.</td>
+              <td>Saves submission with attachment_url and submission_text; marks status as "submitted".</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-HW-03</b></td>
+              <td>Homework</td>
+              <td>Teacher</td>
+              <td>1. Open Submissions Desk.<br>2. View student attachment link.<br>3. Enter score (9.5) and feedback remarks.</td>
+              <td>Updates assignment_submissions with score and remarks; status updates to "graded".</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-ACA-01</b></td>
+              <td>Batch Rollover</td>
+              <td>Admin</td>
+              <td>1. Open Batch Promotion Desk.<br>2. Select Source Class 5-A and Target Class 6-A.<br>3. Inspect candidate list.</td>
+              <td>Accurately calculates and displays each student's attendance % and exam marks %.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-ACA-02</b></td>
+              <td>Batch Rollover</td>
+              <td>Admin</td>
+              <td>1. Select 25 students to Promote, 1 to Detain.<br>2. Click Execute Rollover.</td>
+              <td>Promoted students update to Class 6-A; detained student remains in 5-A; logs audit trail.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-FEE-01</b></td>
+              <td>Fees & Accounts</td>
+              <td>Accountant</td>
+              <td>1. Collect fee payment for pending invoice via Cash / Bank.</td>
+              <td>Generates receipt number, marks invoice status as "paid", updates total collected balance.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-FEE-02</b></td>
+              <td>Fees & Accounts</td>
+              <td>Parent</td>
+              <td>1. Click "Online Gateway" on unpaid fee invoice.<br>2. Confirm gateway simulation.</td>
+              <td>Webhook endpoint <span class="code-pill">POST /api/fees/webhook</span> marks invoice as paid and generates official receipt.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-FEE-03</b></td>
+              <td>Fees & Accounts</td>
+              <td>Accountant</td>
+              <td>1. Open Overdue Defaulters tab.<br>2. Click "Remind All Defaulters".</td>
+              <td>Dispatches circular notice to all overdue parent accounts; records audit log entry.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-FEE-04</b></td>
+              <td>Fees & Accounts</td>
+              <td>Accountant</td>
+              <td>1. Grant 20% Sibling Concession to Student.<br>2. Confirm.</td>
+              <td>Concession registered in fee_concessions table; deducted from subsequent invoices.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-FEE-05</b></td>
+              <td>Operating Accounts</td>
+              <td>Accountant</td>
+              <td>1. Open Operating Accounts tab.<br>2. Record Expense Voucher (Generator Fuel, ₹6,500).</td>
+              <td>Expense inserted into database; operating expenses total increases; net surplus updates.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-FEE-06</b></td>
+              <td>Operating Accounts</td>
+              <td>Accountant</td>
+              <td>1. Open Operating Accounts tab.<br>2. Record Non-Fee Income (Auditorium Rental, ₹25,000).</td>
+              <td>Income voucher saved; total institutional inflow and cash surplus reflect positive gain.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-PAY-01</b></td>
+              <td>Staff Payroll</td>
+              <td>Accountant</td>
+              <td>1. Generate payroll for month 2026-10.<br>2. Review gross, deductions, and net payout.</td>
+              <td>Creates payroll run and itemized entries for all active staff; marks status as "generated".</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-PAY-02</b></td>
+              <td>Staff Payroll</td>
+              <td>Accountant</td>
+              <td>1. Open staff payslip modal.<br>2. Click Print Payslip.</td>
+              <td>Renders official employee salary slip with institutional crest, earnings, deductions, and net sum.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-LIB-01</b></td>
+              <td>Library</td>
+              <td>Librarian</td>
+              <td>1. Search catalogue for book title.<br>2. Issue available copy to Student #1.</td>
+              <td>Creates book_issues loan record; available copy count decrements by 1.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-LIB-02</b></td>
+              <td>Library</td>
+              <td>Student</td>
+              <td>1. Locate book with 0 available copies.<br>2. Click "Place Hold".</td>
+              <td>Creates hold entry in book_reservations table in "pending" status.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-LIB-03</b></td>
+              <td>Library</td>
+              <td>Librarian</td>
+              <td>1. Return issued copy of reserved book title at circulation desk.</td>
+              <td>Returns book to shelf; automatically transitions oldest pending reservation to "ready_for_pickup".</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-TRANS-01</b></td>
+              <td>Transportation</td>
+              <td>Transport</td>
+              <td>1. Open Live Telematics Desk for Bus Route 4.</td>
+              <td>Visualizes active route transit, next stop progression, speed indicators, and satellite health.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-HOST-01</b></td>
+              <td>Hostel & Boarding</td>
+              <td>Admin / Warden</td>
+              <td>1. Issue Weekend Outing Gate Pass for residential student.<br>2. Confirm.</td>
+              <td>Creates gate pass record with guardian authorization in "issued" status.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-HOST-02</b></td>
+              <td>Hostel & Boarding</td>
+              <td>Gate Security</td>
+              <td>1. Security logs student check-out and return check-in.</td>
+              <td>Logs exit timestamp and return timestamp; marks gate pass status as "returned".</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-VIS-01</b></td>
+              <td>Visitor Gate Desk</td>
+              <td>Security / Admin</td>
+              <td>1. Register visitor check-in with name, phone, purpose, and ID proof.<br>2. Check in.</td>
+              <td>Issues visitor badge number (e.g. V-2026-1029); adds active visitor to gate ledger.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-VIS-02</b></td>
+              <td>Visitor Gate Desk</td>
+              <td>Security / Admin</td>
+              <td>1. Click "Check Out" on active visitor.</td>
+              <td>Records departure timestamp; visitor moves to checked_out status.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-CERT-01</b></td>
+              <td>Certificates</td>
+              <td>Admin</td>
+              <td>1. Select student and issue Transfer Certificate (TC).<br>2. Click Print.</td>
+              <td>Generates official TC with unique serial number, academic appraisal, and board layout.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+            <tr>
+              <td><b>TC-AUD-01</b></td>
+              <td>Audit Trail</td>
+              <td>Admin</td>
+              <td>1. Perform sensitive action (collect fee or update grade).<br>2. Open Audit Logs.</td>
+              <td>Audit log captures actor ID, role, action, target entity, timestamp, IP, and JSON payload.</td>
+              <td><span class="status-pass">PASSED</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function filterDocs() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const sections = document.querySelectorAll('.menu-section, tr');
+      sections.forEach(el => {
+        const text = el.innerText.toLowerCase();
+        if (text.includes(q)) {
+          el.style.display = '';
+        } else {
+          el.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

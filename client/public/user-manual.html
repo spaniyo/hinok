@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hinok School OS · Comprehensive Client Operations & User Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --muted: #64748b;
+      --muted-light: #94a3b8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --border-dark: #cbd5e1;
+      --success: #059669;
+      --success-light: #ecfdf5;
+      --success-border: #a7f3d0;
+      --warn: #d97706;
+      --warn-light: #fffbeb;
+      --warn-border: #fde68a;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --danger-border: #fecaca;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --sidebar-width: 310px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.6;
+      display: flex;
+      min-height: 100vh;
+      font-size: 14.5px;
+    }
+
+    /* Fixed Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: #0f172a;
+      color: #f8fafc;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      overflow-y: auto;
+      padding: 24px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 100;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.2) transparent;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+      font-family: 'Outfit', sans-serif;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    }
+    .brand-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+
+    /* Sidebar Search Input */
+    .search-box {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 9px 12px 9px 34px;
+      color: #ffffff;
+      font-size: 12.5px;
+      outline: none;
+      transition: all 0.15s ease;
+    }
+    .search-box input:focus {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #3b82f6;
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    /* Sidebar Navigation Links */
+    .nav-group-title {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      font-weight: 700;
+      margin: 18px 0 8px 6px;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justifyContent: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 3px;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover, .nav-item.active {
+      background: rgba(37, 99, 235, 0.15);
+      color: #60a5fa;
+    }
+    .nav-item .badge {
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .sub-nav {
+      margin-left: 14px;
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 8px;
+    }
+    .sub-nav a {
+      display: block;
+      padding: 5px 8px;
+      color: #94a3b8;
+      font-size: 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: color 0.15s ease;
+    }
+    .sub-nav a:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    /* Quick Print Button at Sidebar Bottom */
+    .print-btn-wrap {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .btn-print {
+      width: 100%;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justifyContent: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .btn-print:hover { background: #1d4ed8; }
+
+    /* Main Content Area */
+    .main {
+      margin-left: var(--sidebar-width);
+      flex: 1;
+      padding: 40px 50px 80px;
+      max-width: 1180px;
+    }
+
+    /* Header Banner */
+    .manual-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #4338ca 100%);
+      color: #ffffff;
+      padding: 38px 42px;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.2);
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .manual-hero::after {
+      content: "HINOK";
+      position: absolute;
+      right: -20px;
+      bottom: -30px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 140px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.05);
+      pointer-events: none;
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #93c5fd;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero-desc {
+      font-size: 15px;
+      color: #bfdbfe;
+      max-width: 780px;
+      line-height: 1.6;
+    }
+    .hero-meta {
+      display: flex;
+      gap: 20px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: 12px;
+      color: #dbeafe;
+      flex-wrap: wrap;
+    }
+    .hero-meta span b { color: #ffffff; }
+
+    /* Role Guide Sections */
+    .role-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 34px 38px;
+      margin-bottom: 40px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      scroll-margin-top: 30px;
+    }
+    .role-header {
+      display: flex;
+      align-items: center;
+      justifyContent: space-between;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .role-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .role-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+    .role-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .role-credential {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: var(--bg);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+    }
+
+    /* Sub-sections & Workflows */
+    .workflow-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+    }
+    .workflow-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .workflow-desc {
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+      margin-bottom: 16px;
+    }
+
+    /* Step Lists */
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 1px;
+      box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+    }
+
+    /* Callout Alerts */
+    .callout {
+      padding: 14px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin: 16px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border: 1px solid transparent;
+    }
+    .callout.tip {
+      background: var(--success-light);
+      border-color: var(--success-border);
+      color: #065f46;
+    }
+    .callout.info {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: #1e40af;
+    }
+    .callout.warn {
+      background: var(--warn-light);
+      border-color: var(--warn-border);
+      color: #92400e;
+    }
+    .callout-icon { font-size: 16px; margin-top: 1px; }
+
+    /* UI Pill Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-admin { background: #fee2e2; color: #991b1b; }
+    .badge-teacher { background: #e0e7ff; color: #3730a3; }
+    .badge-accounts { background: #dcfce7; color: #166534; }
+    .badge-lib { background: #fef3c7; color: #92400e; }
+    .badge-trans { background: #ffedd5; color: #9a3412; }
+    .badge-student { background: #e0f2fe; color: #075985; }
+    .badge-parent { background: #f3e8ff; color: #6b21a8; }
+
+    /* Visual Mock Screen Tags */
+    .mock-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Keyboard Shortcuts Table */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 13px;
+    }
+    .data-table th, .data-table td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .data-table th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .data-table tr:hover { background: #f8fafc; }
+
+    kbd {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+      padding: 2px 6px;
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 11pt !important;
+        line-height: 1.4 !important;
+      }
+      .sidebar, .print-btn-wrap, .search-box {
+        display: none !important;
+      }
+      .main {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .manual-hero {
+        background: #1e3a8a !important;
+        color: #ffffff !important;
+        padding: 20px !important;
+        page-break-after: avoid;
+      }
+      .role-section {
+        border: 1px solid #94a3b8 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        margin-bottom: 30px !important;
+        padding: 20px !important;
+      }
+      .workflow-card {
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       LEFT SIDEBAR NAVIGATION
+       ===================================================================== -->
+  <aside class="sidebar">
+    <div class="brand-box">
+      <div class="brand-emblem">H</div>
+      <div>
+        <div class="brand-title">Hinok School OS</div>
+        <div class="brand-subtitle">Client Operations Manual</div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="manualSearch" placeholder="Filter manual topics…" oninput="filterManual()">
+    </div>
+
+    <nav>
+      <div class="nav-group-title">Overview & Navigation</div>
+      <a href="#quickstart" class="nav-item">
+        <span>🚀 1-Click Demo & Login</span>
+      </a>
+      <a href="#shortcuts" class="nav-item">
+        <span>⌨️ Keyboard Shortcuts</span>
+      </a>
+
+      <div class="nav-group-title">Institutional Role Guides</div>
+
+      <!-- 1. School Admin -->
+      <a href="#role-admin" class="nav-item">
+        <span>🛡️ School Admin & Principal</span>
+        <span class="badge badge-admin">Principal</span>
+      </a>
+      <div class="sub-nav">
+        <a href="#admin-branding">Institutional Identity & Logo</a>
+        <a href="#admin-rbac">Role Permissions Matrix (RBAC)</a>
+        <a href="#admin-user-overrides">User Security Overrides</a>
+        <a href="#admin-admissions">Admissions CRM Workflow</a>
+        <a href="#admin-timetable">Master Timetable & Substitutes</a>
+        <a href="#admin-exams">Examinations & Tabulation Sheets</a>
+        <a href="#admin-idcards">PVC Smart ID Card Studio</a>
+        <a href="#admin-certificates">Transfer Certificates (TC)</a>
+      </div>
+
+      <!-- 2. Teacher -->
+      <a href="#role-teacher" class="nav-item">
+        <span>👩‍🏫 Class Teacher & Faculty</span>
+        <span class="badge badge-teacher">Teacher</span>
+      </a>
+      <div class="sub-nav">
+        <a href="#teacher-roll">1-Click Morning Roll Call</a>
+        <a href="#teacher-schedule">My Classes Today Bell Schedule</a>
+        <a href="#teacher-homework">Homework Tasks & Reviews</a>
+        <a href="#teacher-grading">Exam Marks & Assessment Entry</a>
+        <a href="#teacher-discipline">Student Disciplinary Incident Log</a>
+      </div>
+
+      <!-- 3. Accountant -->
+      <a href="#role-accountant" class="nav-item">
+        <span>💰 Accountant & Bursar</span>
+        <span class="badge badge-accounts">Bursar</span>
+      </a>
+      <div class="sub-nav">
+        <a href="#accounts-structures">Fee Heads & Term Structures</a>
+        <a href="#accounts-collection">Fee Collection & Official Receipts</a>
+        <a href="#accounts-defaulters">Overdue Aging & Defaulters</a>
+        <a href="#accounts-concessions">Sibling & Merit Concessions</a>
+        <a href="#accounts-payroll">Staff Payroll & Monthly Payslips</a>
+      </div>
+
+      <!-- 4. Librarian -->
+      <a href="#role-librarian" class="nav-item">
+        <span>📚 Librarian & Media</span>
+        <span class="badge badge-lib">Library</span>
+      </a>
+      <div class="sub-nav">
+        <a href="#lib-catalog">Book Cataloging & Accession</a>
+        <a href="#lib-circulations">Borrowings & Circulation Desk</a>
+        <a href="#lib-overdue">Overdue Books & Reservations</a>
+      </div>
+
+      <!-- 5. Transport -->
+      <a href="#role-transport" class="nav-item">
+        <span>🚌 Transport In-Charge</span>
+        <span class="badge badge-trans">Fleet</span>
+      </a>
+      <div class="sub-nav">
+        <a href="#trans-fleet">Vehicles, Routes & Stops</a>
+        <a href="#trans-allotments">Student Transport Allocation</a>
+        <a href="#trans-visitors">Visitor Gate Desk & Badges</a>
+      </div>
+
+      <!-- 6. Student -->
+      <a href="#role-student" class="nav-item">
+        <span>🎒 Student Learning Desk</span>
+        <span class="badge badge-student">Student</span>
+      </a>
+      <div class="sub-nav">
+        <a href="#student-schedule">Bell Schedule & Timetable</a>
+        <a href="#student-homework">Homework Submissions</a>
+        <a href="#student-results">Assessment Scores & Report Cards</a>
+      </div>
+
+      <!-- 7. Parent -->
+      <a href="#role-parent" class="nav-item">
+        <span>👨‍👩‍👧 Parent & Guardian Portal</span>
+        <span class="badge badge-parent">Guardian</span>
+      </a>
+      <div class="sub-nav">
+        <a href="#parent-wards">Multi-Ward Child Switcher</a>
+        <a href="#parent-attendance">Daily Attendance Alerts</a>
+        <a href="#parent-fees">Fee Balance & Online Receipts</a>
+      </div>
+    </nav>
+
+    <div class="print-btn-wrap">
+      <button type="button" class="btn-print" onclick="window.print()">
+        <span>🖨️ Print / Save as PDF</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       MAIN CONTENT BODY
+       ===================================================================== -->
+  <main class="main">
+
+    <!-- Hero Introduction -->
+    <div class="manual-hero">
+      <div class="hero-kicker">Official Handover Documentation</div>
+      <h1 class="hero-title">Hinok School OS Client Operations Manual</h1>
+      <p class="hero-desc">
+        A comprehensive, role-tailored institutional guide designed for school evaluators, principals, faculty members, bursars, librarians, transport staff, students, and guardians. Covers every daily workflow, role permission, and operational procedure in Hinok School OS.
+      </p>
+      <div class="hero-meta">
+        <span>Product: <b>Hinok School OS</b></span>
+        <span>Version: <b>2026.4 Enterprise</b></span>
+        <span>Target Institution: <b>Hinok International Academy</b></span>
+        <span>Universal Demo Password: <kbd>hinok123</kbd></span>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         SECTION: QUICK START & DEMO ROLE SWITCHER
+         =================================================================== -->
+    <section id="quickstart" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #eff6ff; color: #2563eb;">🚀</div>
+          <div>
+            <h2 class="role-title">1-Click Live Demo Role Switcher</h2>
+            <div style="font-size: 13px; color: var(--muted);">Testing Hinok OS from every institutional perspective without logging in and out.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="workflow-card">
+        <h3 class="workflow-title">⚡ How to Switch Personas in Real Time</h3>
+        <p class="workflow-desc">
+          Hinok OS includes an integrated live switcher located in the top navigation bar (<span class="mock-tag">Demo: Role ▾</span>) and inside the top-right User Profile menu. Evaluators can experience the exact dashboard, restricted sidebar, and security permissions for all 7 roles with a single click:
+        </p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Institutional Role</th>
+              <th>Sample User</th>
+              <th>Login Email</th>
+              <th>Password</th>
+              <th>Primary Responsibilities</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge badge-admin">School Admin</span></td>
+              <td><b>Asha Rao</b></td>
+              <td><code>admin@hinok.school</code></td>
+              <td><kbd>hinok123</kbd></td>
+              <td>Whole-school operations, branding, RBAC security, admissions, timetables</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-teacher">Class Teacher</span></td>
+              <td><b>Ravi Menon</b></td>
+              <td><code>teacher@hinok.school</code></td>
+              <td><kbd>hinok123</kbd></td>
+              <td>Grade 10-A homeroom roll call, daily bell schedule, homework, grading</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-accounts">Accountant</span></td>
+              <td><b>Anita Kulkarni</b></td>
+              <td><code>accountant@hinok.school</code></td>
+              <td><kbd>hinok123</kbd></td>
+              <td>Fee structures, invoice dispatch, fee receipts, defaulters, payroll</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-lib">Librarian</span></td>
+              <td><b>Suresh Bhat</b></td>
+              <td><code>librarian@hinok.school</code></td>
+              <td><kbd>hinok123</kbd></td>
+              <td>Book accession catalog, circulation desk, borrowings, overdue returns</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-trans">Transport Head</span></td>
+              <td><b>Joseph Dsouza</b></td>
+              <td><code>transport@hinok.school</code></td>
+              <td><kbd>hinok123</kbd></td>
+              <td>Bus fleet, route stops, student bus allotments, visitor gate desk</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-student">Student</span></td>
+              <td><b>Aanya Nair</b></td>
+              <td><code>student@hinok.school</code></td>
+              <td><kbd>hinok123</kbd></td>
+              <td>Grade X-A learning desk, today's schedule, homework submission, marks</td>
+            </tr>
+            <tr>
+              <td><span class="badge badge-parent">Parent / Guardian</span></td>
+              <td><b>Nikhil Nair</b></td>
+              <td><code>parent@hinok.school</code></td>
+              <td><kbd>hinok123</kbd></td>
+              <td>Ward progress, attendance standing, fee invoices, school announcements</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout tip">
+          <span class="callout-icon">💡</span>
+          <div>
+            <b>Instant Evaluation Tip:</b> Whenever you switch roles via the topbar pill, the system automatically redirects you to the role-tailored dashboard and prunes the left sidebar navigation to show strictly authorized modules for that persona!
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION: KEYBOARD SHORTCUTS
+         =================================================================== -->
+    <section id="shortcuts" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #fdf2f8; color: #db2777;">⌨️</div>
+          <div>
+            <h2 class="role-title">Global Keyboard Shortcuts & Quick Search</h2>
+            <div style="font-size: 13px; color: var(--muted);">Accelerate institutional workflows with zero mouse friction.</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Shortcut</th>
+            <th>Feature</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>K</kbd> / <kbd>Cmd</kbd> + <kbd>K</kbd></td>
+            <td><b>Global Command Palette</b></td>
+            <td>Instantly search across any student, staff member, class, invoice, or page module.</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>P</kbd> / <kbd>Cmd</kbd> + <kbd>P</kbd></td>
+            <td><b>Institutional Print</b></td>
+            <td>Cleanly prints the active report card, fee receipt, admit card, ID cards, or timetable on white A4 paper without sidebars or topbars.</td>
+          </tr>
+          <tr>
+            <td><kbd>Esc</kbd></td>
+            <td><b>Close Modals / Drawers</b></td>
+            <td>Dismisses open popups, command palettes, slide-over side drawers, and role switchers.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ===================================================================
+         ROLE 1: SCHOOL ADMIN & PRINCIPAL
+         =================================================================== -->
+    <section id="role-admin" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #fee2e2; color: #dc2626;">🛡️</div>
+          <div>
+            <h2 class="role-title">1. School Admin & Principal Guide</h2>
+            <div style="font-size: 13px; color: var(--muted);">Full governance, institutional branding, RBAC security, and academic operations.</div>
+          </div>
+        </div>
+        <div class="role-credential">Role: <b>admin</b> · <code>admin@hinok.school</code></div>
+      </div>
+
+      <!-- 1.1 Executive Dashboard Pulse -->
+      <div class="workflow-card" id="admin-branding">
+        <h3 class="workflow-title">1.1 Executive Dashboard & Institutional Pulse</h3>
+        <p class="workflow-desc">
+          When the Principal or School Administrator logs in, the whole-school operational dashboard renders immediately:
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Whole-School Strength:</b> Live count of actively enrolled students (e.g. 75 students) and full-time faculty roster (10 staff).</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Daily Attendance Pulse:</b> Real-time morning roll percentage with a 5-day historical trend chart tracking attendance regularity.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Fee Collection & Cashflow:</b> Month-to-date collections, overdue balances, and operating accounts ledger summary.</div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div><b>Admissions CRM Pipeline:</b> Inflow of prospective candidates from online inquiries to confirmed admissions.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 1.2 Institutional Identity & Branding Setup -->
+      <div class="workflow-card">
+        <h3 class="workflow-title">1.2 Institution Identity, Crest & Theme Customization</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">School Settings → Institution Profile & Branding</span> (or <code>/settings</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Official School Emblem:</b> Click <em>"Upload School Logo"</em> (supports PNG, SVG, JPG up to 2MB). This emblem automatically updates across the Topbar, Student PVC ID Cards, Official Fee Receipts, and Report Cards!</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Legal Identity Parameters:</b> Enter Institution Legal Name (e.g. <em>Hinok International Academy</em>), School Motto, Campus Address, Official Telephone, and CBSE/ICSE Board Affiliation code.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Brand Theme Color:</b> Select your institution's primary brand color (e.g. <em>Royal Navy #1e3a8a</em>, <em>Cobalt Blue #2563eb</em>, <em>Deep Indigo #4338ca</em>, or <em>Emerald Green #0f766e</em>). The entire portal adapts to your school colors in real time!</div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div>Click <b>"Save Institutional Settings"</b> to persist across all school documents.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 1.3 Role Permissions Matrix (RBAC) -->
+      <div class="workflow-card" id="admin-rbac">
+        <h3 class="workflow-title">1.3 Role Permissions Matrix (RBAC)</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">School Settings → Role Permissions Matrix</span> (or <code>/settings?tab=roles</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Select Target Role:</b> Click on any role tab pill (<em>Teaching Faculty</em>, <em>Accountant / Bursar</em>, <em>Librarian</em>, <em>Transport In-charge</em>, <em>Student</em>, <em>Parent</em>).</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Module Privileges:</b> Review permissions grouped into 4 functional domains (<em>Academics</em>, <em>Operations</em>, <em>Finance</em>, <em>Campus</em>). For each module, toggle the checkboxes:
+              <br>• <b>View / Read:</b> Authorizes users of this role to access and view records.
+              <br>• <b>Create & Edit (Write):</b> Authorizes users to create, modify, submit, and delete records.
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Bulk Presets:</b> Use <em>"Grant Full Access to All"</em>, <em>"Grant Read-Only to All"</em>, or <em>"Revoke All"</em> to configure roles quickly.</div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div>Click <b>"Save Role Permissions"</b>. The updated permissions apply dynamically to all users in that role without requiring application restarts!</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 1.4 User Security Overrides -->
+      <div class="workflow-card" id="admin-user-overrides">
+        <h3 class="workflow-title">1.4 Granular User-Level Security Overrides</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">School Settings → User Security Overrides</span> (or <code>/settings?tab=users</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Search Staff / User:</b> Select or filter any user from the left roster (e.g. <em>Ravi Menon</em>).</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Tri-State Override Control:</b> For every module, configure individual overrides that supersede the user's role:
+              <br>• <span class="mock-tag">Inherit</span>: Adheres strictly to the user's default role permissions.
+              <br>• <span class="mock-tag" style="background: #dcfce7; color: #166534;">Allow</span>: Explicitly grants access to this specific user (e.g. promoting a teacher to also manage admissions or fee concessions).
+              <br>• <span class="mock-tag" style="background: #fee2e2; color: #991b1b;">Deny</span>: Explicitly revokes access for this user, even if their role permits it.
+            </div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>Click <b>"Save User Overrides"</b> to enforce security policy.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 1.5 Admissions CRM & Student Enrollment -->
+      <div class="workflow-card" id="admin-admissions">
+        <h3 class="workflow-title">1.5 Admissions CRM & Full Multi-Step Student Enrollment</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Admissions CRM</span> (<code>/admissions</code>) and <span class="mock-tag">Students Directory</span> (<code>/students</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Candidate Lead Desk:</b> Review candidate inquiries received online or through the campus front desk. Statuses can be moved through <em>New Enquiry → Campus Tour → Entrance Assessment → Admission Offered → Enrolled</em>.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Fast Enquiry Drawer:</b> Click <em>"+ Quick Lead"</em> to open the slide-over sidebar drawer for quick prospective student details without leaving the page.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Formal Student Enrollment:</b> Click <em>"+ Formal Student Admission"</em> (<code>/students/new</code>) to launch the comprehensive 4-step wizard:
+              <br>• <b>Step 1: Student Demographics:</b> Full name, Date of Birth, Gender, Blood group, Nationality, Aadhaar/Govt ID.
+              <br>• <b>Step 2: Academic Enrollment:</b> Auto-generated Admission #, Roll #, Target Class Section, Admission Date.
+              <br>• <b>Step 3: Guardian Details:</b> Father/Mother/Guardian names, Contact phone, Email, Residential address.
+              <br>• <b>Step 4: Emergency Contacts & Health:</b> Primary emergency contact, Medical conditions/allergies.
+            </div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div>Click <b>"Complete Admission & Generate Dossier"</b> to enroll the pupil and generate their permanent student profile.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 1.6 Timetable Generator & Examinations -->
+      <div class="workflow-card" id="admin-timetable">
+        <h3 class="workflow-title">1.6 Automated Timetable Master & Substitute Allocation</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Class Timetable</span> (<code>/timetable</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Weekly Grid Matrix:</b> Select Grade and Section (e.g. <em>Grade 10 - Section A</em>) to view Monday through Friday period allocations.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>1-Click Timetable Generator:</b> Click <em>"Auto-Generate 5-Day Schedule"</em>. The system automatically populates balanced slots across Core Mathematics, Physical Science, English, Computer Science, and Social Studies.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Teacher Substitutions:</b> If a faculty member is on leave, click <em>"Assign Substitute"</em> to assign a qualified peer without schedule conflicts.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 1.7 Examinations & Tabulation Sheets -->
+      <div class="workflow-card" id="admin-exams">
+        <h3 class="workflow-title">1.7 Examinations, Grading & Tabulation Sheet Generation</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Examinations</span> (<code>/exams</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Create Exam Term:</b> Define examination terms (e.g. <em>Term 1 Summative Assessment 2026</em>), dates, and target grades.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Official Tabulation Sheet:</b> Click <em>"Print Tabulation Sheet"</em> to generate the complete grade-wide marks ledger with ranks, marks scored, percentages, and CBSE letter grades (A1 to E).</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Student Admit Cards:</b> Issue and print official examination hall admit cards complete with candidate photo and exam timetable.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 1.8 ID Card Studio & Certificates -->
+      <div class="workflow-card" id="admin-idcards">
+        <h3 class="workflow-title">1.8 Smart PVC Identity Card Studio & Official Certificates</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">ID Card Studio</span> (<code>/id-cards</code>) and <span class="mock-tag">Certificates & TC</span> (<code>/certificates</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>300 DPI Smart PVC ID Cards:</b> Design and batch print student and staff ID cards with official institutional header, scannable barcode, photo, and verifiable QR code. Click <em>"Print A4 Card Sheet"</em> to print 9 cards per A4 cardstock sheet!</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Transfer Certificates (TC):</b> Generate official serial-numbered School Leaving / Transfer Certificates complete with conduct remarks, date of leaving, and reason for withdrawal.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Bonafide Student Certificates:</b> 1-click issuance of official bonafide certificates for passport applications, bus concessions, and bank accounts.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROLE 2: TEACHING FACULTY & CLASS TEACHER
+         =================================================================== -->
+    <section id="role-teacher" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #e0e7ff; color: #4338ca;">👩‍🏫</div>
+          <div>
+            <h2 class="role-title">2. Teaching Faculty & Class Teacher Guide</h2>
+            <div style="font-size: 13px; color: var(--muted);">Homeroom roll call, daily bell schedules, homework assignments, and assessment entry.</div>
+          </div>
+        </div>
+        <div class="role-credential">Role: <b>teacher</b> · <code>teacher@hinok.school</code></div>
+      </div>
+
+      <!-- 2.1 Morning Roll Call -->
+      <div class="workflow-card" id="teacher-roll">
+        <h3 class="workflow-title">2.1 Morning Homeroom Roll Call (1-Click)</h3>
+        <p class="workflow-desc">
+          Navigate to the <span class="mock-tag">Dashboard</span> or <span class="mock-tag">Daily Attendance</span> (<code>/attendance</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Homeroom Roll Status Card:</b> On the Teacher Dashboard, your assigned section (e.g. <em>Grade 10 - Section A</em>) is prominently displayed with the count of enrolled pupils (26 students).</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>1-Click "Mark Now":</b> Click the button to open the class register. All students default to <em>Present</em>.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Mark Absentees / Late:</b> Toggle absent or late students in 1 click.</div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div><b>Save & Dispatch Parent Alerts:</b> Click <em>"Save Attendance Register"</em>. The system records the daily roll and triggers automated SMS/WhatsApp alerts to guardians of absent students!</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2.2 My Classes Today -->
+      <div class="workflow-card" id="teacher-schedule">
+        <h3 class="workflow-title">2.2 "My Classes Today" Bell Schedule</h3>
+        <p class="workflow-desc">
+          On the Teacher Dashboard under <em>"My Classes Today"</em>:
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div>View your chronological teaching slots for the current day of the week (e.g. <em>Period 1: 08:30 - 09:15 · Grade 10-A Mathematics</em>).</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>Check assigned classroom numbers (e.g. <em>Room 204</em>) and syllabus curriculum topics.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2.3 Homework Management -->
+      <div class="workflow-card" id="teacher-homework">
+        <h3 class="workflow-title">2.3 Creating Homework & Reviewing Student Submissions</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Homework & Tasks</span> (<code>/homework</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Post Assignment:</b> Click <em>"+ Create Assignment"</em>. Enter Title (e.g. <em>Quadratic Equations Practice Set</em>), Class Section, Subject, Due Date, and detailed instructions.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Submission Review Desk:</b> Teachers can view the live count of submitted assignments, read student submissions, enter teacher feedback comments, and assign marks.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2.4 Assessment Marks Entry -->
+      <div class="workflow-card" id="teacher-grading">
+        <h3 class="workflow-title">2.4 Examination Marks Entry & Assessment Grading</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Examinations → Marks Entry</span> (<code>/exams</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div>Select the Examination (e.g. <em>Term 1 Mid-Term Assessment</em>), Class Section, and Subject (e.g. <em>Science</em>).</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>The student roster loads in a grid. Enter marks obtained against the maximum marks (e.g. <em>78 / 80</em>).</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div>The system calculates percentage and assigns the CBSE letter grade (A1, A2, B1, etc.) automatically. Click <b>"Save Marks Register"</b>.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 2.5 Disciplinary Logging -->
+      <div class="workflow-card" id="teacher-discipline">
+        <h3 class="workflow-title">2.5 Student Disciplinary Incident Logging</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Discipline Log</span> (<code>/discipline</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div>Log student behavioral incidents, infractions, or commendations.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>Assign severity (<em>Low</em>, <em>Moderate</em>, <em>Critical</em>) and corrective action taken (<em>Parent conference called</em>, <em>Counseling assigned</em>).</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROLE 3: ACCOUNTANT & BURSAR
+         =================================================================== -->
+    <section id="role-accountant" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #dcfce7; color: #166534;">💰</div>
+          <div>
+            <h2 class="role-title">3. Accountant & Bursar Guide</h2>
+            <div style="font-size: 13px; color: var(--muted);">Fee billing, collection receipts, overdue defaulters, concessions, and payroll.</div>
+          </div>
+        </div>
+        <div class="role-credential">Role: <b>accountant</b> · <code>accountant@hinok.school</code></div>
+      </div>
+
+      <!-- 3.1 Fee Structures & Invoicing -->
+      <div class="workflow-card" id="accounts-structures">
+        <h3 class="workflow-title">3.1 Fee Structures, Fee Heads & Term Invoice Dispatch</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Fees & Invoices</span> (<code>/fees</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Fee Heads Configuration:</b> Define heads like <em>Tuition Fee</em>, <em>Computer & Science Lab Fee</em>, <em>Annual Activity Charges</em>, and <em>School Bus Transportation</em>.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Bulk Term Invoicing:</b> Generate term invoices across entire class sections (e.g. <em>Term 1 Tuition: ₹32,000 for Grade 10</em>) with designated payment due dates.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3.2 Fee Collection & Official Receipts -->
+      <div class="workflow-card" id="accounts-collection">
+        <h3 class="workflow-title">3.2 Collecting Payments & Issuing Official Print Receipts</h3>
+        <p class="workflow-desc">
+          Under the <em>Invoices & Ledger</em> tab:
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Collect Payment:</b> Locate student invoice, click <em>"Collect Payment"</em>. Enter payment method (<em>Cash</em>, <em>Cheque / DD</em>, <em>UPI / Net Banking</em>, <em>Card POS</em>) and transaction reference number.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Official Print Receipt:</b> The system issues an official sequential receipt (e.g. <em>Receipt #REC-2026-0042</em>). Click <em>"Print Official Receipt"</em> to print an elegant, signed paper receipt for the parent!</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3.3 Overdue Defaulters -->
+      <div class="workflow-card" id="accounts-defaulters">
+        <h3 class="workflow-title">3.3 Overdue Defaulters Tracker & Aging Analysis</h3>
+        <p class="workflow-desc">
+          Under the <span class="mock-tag">Overdue Defaulters</span> tab:
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div>Review real-time list of unpaid invoices grouped by aging tiers (<em>1-30 Days</em>, <em>31-60 Days</em>, <em>60+ Days Overdue</em>).</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div>Click <em>"Dispatch Overdue Reminders"</em> to send automated fee payment reminder notices to registered guardian phones.</div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 3.4 Concessions & Payroll -->
+      <div class="workflow-card" id="accounts-concessions">
+        <h3 class="workflow-title">3.4 Fee Concessions & Staff Payroll Management</h3>
+        <p class="workflow-desc">
+          Under <span class="mock-tag">Concessions</span> and <span class="mock-tag">Staff Payroll</span> (<code>/payroll</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Fee Concessions:</b> Apply approved institutional fee relief (<em>Sibling Discount 25%</em>, <em>Merit Scholarship</em>, <em>Staff Ward Concession</em>). The student's invoice net amount adjusts automatically.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Monthly Staff Payroll:</b> View monthly payroll runs. System calculates Basic Pay, HRA, Dearness Allowance, Provident Fund (PF), and Professional Tax deductions.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Print Official Payslips:</b> Click on any staff member to generate and print their official monthly salary slip.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROLE 4: LIBRARIAN & MEDIA
+         =================================================================== -->
+    <section id="role-librarian" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #fef3c7; color: #b45309;">📚</div>
+          <div>
+            <h2 class="role-title">4. Librarian & Media Specialist Guide</h2>
+            <div style="font-size: 13px; color: var(--muted);">Book repository, circulation desk, borrowings, returns, and hold reservations.</div>
+          </div>
+        </div>
+        <div class="role-credential">Role: <b>librarian</b> · <code>librarian@hinok.school</code></div>
+      </div>
+
+      <div class="workflow-card" id="lib-catalog">
+        <h3 class="workflow-title">4.1 Book Cataloging, Circulation Desk & Returns</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Library & Media</span> (<code>/library</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Book Repository:</b> Catalog books with Title, Author, ISBN, Publisher, Subject category, Shelf / Almirah rack location, and total physical copy count.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Issue Book:</b> Under <em>"Circulation Loans"</em>, click <em>"+ Issue Book"</em>. Select Student or Faculty member, book title, and return due date (standard 14-day borrowing period).</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Return Book:</b> When a borrower returns a book, click <em>"Return Book"</em>. System updates physical inventory count and clears the borrower loan.</div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div><b>Overdue Tracking:</b> Track overdue books and manage hold reservations when popular titles are currently borrowed.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROLE 5: TRANSPORT & CAMPUS GATE DESK
+         =================================================================== -->
+    <section id="role-transport" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #ffedd5; color: #c2410c;">🚌</div>
+          <div>
+            <h2 class="role-title">5. Transport In-Charge & Fleet Manager Guide</h2>
+            <div style="font-size: 13px; color: var(--muted);">Bus fleet, routes, stops, student allocations, and visitor gate desk passes.</div>
+          </div>
+        </div>
+        <div class="role-credential">Role: <b>transport</b> · <code>transport@hinok.school</code></div>
+      </div>
+
+      <div class="workflow-card" id="trans-fleet">
+        <h3 class="workflow-title">5.1 School Fleet, Bus Routes & Student Manifests</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">School Transportation</span> (<code>/transport</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Fleet Vehicles:</b> Register school buses and vans with Registration Number, Seating Capacity, Assigned Driver, and Contact Phone.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Route & Stop Master:</b> Design routes (e.g. <em>Route 1: Hebbal - Yelahanka Express</em>) and designated pickup stops with scheduled arrival times.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Student Manifest:</b> Allocate students to their designated bus stops. Drivers and transport heads can view and print route manifests with parent phone numbers for emergency pickup coordination.</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="workflow-card" id="trans-visitors">
+        <h3 class="workflow-title">5.2 Campus Gate Desk: Visitor Check-In & Gate Passes</h3>
+        <p class="workflow-desc">
+          Navigate to <span class="mock-tag">Visitor Gate Desk</span> (<code>/visitors</code>):
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Visitor Check-In:</b> When a guest, vendor, or parent arrives, click <em>"+ Check-in Visitor"</em>. Enter Visitor Name, Phone, Purpose of Visit, Person to Meet (e.g. <em>Principal Asha Rao</em>), and Govt ID badge number.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Print Visitor Badge:</b> 1-click issuance of printable gate pass badge.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Visitor Checkout:</b> Record exit timestamp when visitor departs campus.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROLE 6: STUDENT LEARNING DESK
+         =================================================================== -->
+    <section id="role-student" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #e0f2fe; color: #0284c7;">🎒</div>
+          <div>
+            <h2 class="role-title">6. Student Learning Desk Guide</h2>
+            <div style="font-size: 13px; color: var(--muted);">Daily bell schedule, personal attendance, homework submissions, and exam report cards.</div>
+          </div>
+        </div>
+        <div class="role-credential">Role: <b>student</b> · <code>student@hinok.school</code></div>
+      </div>
+
+      <div class="workflow-card" id="student-schedule">
+        <h3 class="workflow-title">6.1 Daily Learning Desk & Academic Standing</h3>
+        <p class="workflow-desc">
+          When a student logs in, they see their personalized learning desk:
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Attendance Standing:</b> View personal attendance percentage (e.g. <em>94% · Present 47 of 50 school days</em>) with CBSE 75% minimum eligibility standing status.</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Next Class Today:</b> Immediate glance at the upcoming period, start time, subject, and teacher.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Today’s Class Bell Schedule:</b> Chronological list of periods for the day with room numbers.</div>
+          </li>
+          <li>
+            <div class="step-num">4</div>
+            <div><b>Homework Submissions:</b> View active assignments due with 1-click submission links.</div>
+          </li>
+          <li>
+            <div class="step-num">5</div>
+            <div><b>Recent Assessment Results:</b> Review latest scores and letter grades.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ROLE 7: PARENT & GUARDIAN PORTAL
+         =================================================================== -->
+    <section id="role-parent" class="role-section">
+      <div class="role-header">
+        <div class="role-title-wrap">
+          <div class="role-icon-box" style="background: #f3e8ff; color: #7e22ce;">👨‍👩‍👧</div>
+          <div>
+            <h2 class="role-title">7. Parent & Guardian Portal Guide</h2>
+            <div style="font-size: 13px; color: var(--muted);">Child academic progress, attendance notifications, fee statements, and school announcements.</div>
+          </div>
+        </div>
+        <div class="role-credential">Role: <b>parent</b> · <code>parent@hinok.school</code></div>
+      </div>
+
+      <div class="workflow-card" id="parent-wards">
+        <h3 class="workflow-title">7.1 Multi-Ward Child Switcher & Academic Progress</h3>
+        <p class="workflow-desc">
+          Parents with multiple enrolled children can switch seamlessly between their wards:
+        </p>
+        <ul class="step-list">
+          <li>
+            <div class="step-num">1</div>
+            <div><b>Child Switcher:</b> Click on any ward's name (e.g. <em>Aanya Nair - Grade 10-A</em>) at the top of the portal. The entire view updates to reflect that child's timetable, attendance, homework, and fee ledger!</div>
+          </li>
+          <li>
+            <div class="step-num">2</div>
+            <div><b>Daily Attendance Tracking:</b> Monitor daily present/absent roll status and receive notifications if a child is marked absent.</div>
+          </li>
+          <li>
+            <div class="step-num">3</div>
+            <div><b>Fee Ledger & Payment Receipts:</b> View fee balance, download official fee receipts, and verify payment settlements.</div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Instant Search Script -->
+  <script>
+    function filterManual() {
+      const q = document.getElementById('manualSearch').value.toLowerCase();
+      const sections = document.querySelectorAll('.role-section');
+
+      sections.forEach(sec => {
+        const text = sec.textContent.toLowerCase();
+        if (text.includes(q)) {
+          sec.style.display = 'block';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
