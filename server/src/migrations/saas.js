@@ -21,6 +21,52 @@ export async function runSaasMigration() {
       ) ENGINE=InnoDB;
     `);
 
+    // 1b. Ensure subscription_plans and announcements tables exist
+    await query(`
+      CREATE TABLE IF NOT EXISTS subscription_plans (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        code VARCHAR(60) NOT NULL UNIQUE,
+        name VARCHAR(120) NOT NULL,
+        description TEXT NULL,
+        price_monthly DECIMAL(10,2) NOT NULL DEFAULT 4999.00,
+        price_annual DECIMAL(10,2) NOT NULL DEFAULT 49990.00,
+        student_limit INT NOT NULL DEFAULT 500,
+        staff_limit INT NOT NULL DEFAULT 50,
+        features LONGTEXT NULL,
+        modules LONGTEXT NULL,
+        is_active TINYINT(1) NOT NULL DEFAULT 1,
+        is_popular TINYINT(1) NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
+    const planCount = (await query('SELECT COUNT(*) as cnt FROM subscription_plans'))[0]?.cnt || 0;
+    if (Number(planCount) === 0) {
+      await query(`
+        INSERT INTO subscription_plans (code, name, description, price_monthly, price_annual, student_limit, staff_limit, is_active, is_popular)
+        VALUES
+        ('starter', 'Starter Plan', 'Core SIS for single-campus schools', 4999.00, 49990.00, 500, 50, 1, 0),
+        ('growth', 'Growth Plan', 'Full ERP + Fee Forecasting & Transport', 12999.00, 129990.00, 1500, 150, 1, 1),
+        ('enterprise', 'Enterprise Plan', 'Multi-campus SaaS with unlimited modules', 29999.00, 299990.00, 10000, 1000, 1, 0)
+      `);
+    }
+
+    await query(`
+      CREATE TABLE IF NOT EXISTS announcements (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(255) NOT NULL,
+        message TEXT NOT NULL,
+        target_audience VARCHAR(100) NOT NULL,
+        priority ENUM('low','medium','high','urgent') DEFAULT 'medium',
+        created_by INT NOT NULL,
+        school_id INT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_announcements_created_by (created_by)
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+    `);
+
     // 2. Ensure Default Tenant 1 (Hinok International Academy) exists
     const existingDefault = (await query('SELECT id FROM tenants WHERE id = 1'))[0];
     if (!existingDefault) {

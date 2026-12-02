@@ -1,6 +1,66 @@
 import { query } from '../db.js';
 
 export async function migrateExpensesAndIncomes() {
+  await query(`
+    CREATE TABLE IF NOT EXISTS expense_heads (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      tenant_id INT NOT NULL DEFAULT 1,
+      name VARCHAR(100) NOT NULL,
+      description TEXT NULL,
+      school_id INT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_expense_heads_tenant (tenant_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
+  await query(`
+    CREATE TABLE IF NOT EXISTS expenses (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      tenant_id INT NOT NULL DEFAULT 1,
+      expense_head_id INT NULL,
+      name VARCHAR(255) NOT NULL,
+      amount DECIMAL(10,2) NOT NULL,
+      date DATE NOT NULL,
+      invoice_number VARCHAR(100) NULL,
+      file_path VARCHAR(255) NULL,
+      description TEXT NULL,
+      school_id INT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_expenses_tenant (tenant_id),
+      INDEX idx_expenses_head (expense_head_id),
+      CONSTRAINT fk_expenses_head FOREIGN KEY (expense_head_id) REFERENCES expense_heads (id) ON DELETE SET NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
+  await query(`
+    CREATE TABLE IF NOT EXISTS income_heads (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      tenant_id INT NOT NULL DEFAULT 1,
+      name VARCHAR(100) NOT NULL,
+      description TEXT NULL,
+      school_id INT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_income_heads_tenant (tenant_id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
+  await query(`
+    CREATE TABLE IF NOT EXISTS incomes (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      tenant_id INT NOT NULL DEFAULT 1,
+      income_head_id INT NULL,
+      name VARCHAR(255) NOT NULL,
+      amount DECIMAL(10,2) NOT NULL,
+      date DATE NOT NULL,
+      description TEXT NULL,
+      school_id INT NULL,
+      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      INDEX idx_incomes_tenant (tenant_id),
+      INDEX idx_incomes_head (income_head_id),
+      CONSTRAINT fk_incomes_head FOREIGN KEY (income_head_id) REFERENCES income_heads (id) ON DELETE SET NULL
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `);
+
   const ensureTenantCol = async (tableName) => {
     const cols = await query(`SHOW COLUMNS FROM \`${tableName}\` LIKE 'tenant_id'`);
     if (cols.length === 0) {
